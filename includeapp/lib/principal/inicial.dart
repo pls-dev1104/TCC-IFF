@@ -152,7 +152,7 @@ class _InicialState extends State<Inicial> {
                   SizedBox(height: 24),
 
                   Text(
-                    'Nível ${dados['nivel'] ?? 1} de ${listaNiveis.length}',
+                    'Nível ${dados['nivel'] - 1 ?? 1} de ${listaNiveis.length}',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

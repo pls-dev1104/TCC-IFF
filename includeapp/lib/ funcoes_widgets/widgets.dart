@@ -414,20 +414,20 @@ Widget padronizacaoJogo(
   );
 }
 
+ButtonStyle estiloBotaoFim() {
+  return ElevatedButton.styleFrom(
+    backgroundColor: Color(0xFF2563EB),
+    foregroundColor: Colors.white,
+    minimumSize: Size(double.infinity, 64),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+  );
+}
+
 Widget fimdoquiz(
   BuildContext context, 
   int nivel, [
   Widget Function(BuildContext)? proximaTela,
 ]) {
-  ButtonStyle estiloBotaoFim() {
-    return ElevatedButton.styleFrom(
-      backgroundColor: Color(0xFF2563EB),
-      foregroundColor: Colors.white,
-      minimumSize: Size(double.infinity, 64),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    );
-  }
-
   return Scaffold(
     body: Center(
       child: SingleChildScrollView(
@@ -503,3 +503,69 @@ Widget fimdoquiz(
   );
 }
 
+Widget fimConcluido(BuildContext context) {
+  return Scaffold(
+    body: Center(
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 480),
+          child: Container(
+            margin: EdgeInsets.all(16),
+            padding: EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.workspace_premium, size: 120, color: Color(0xFFF59E0B)),
+                SizedBox(height: 16),
+                Text(
+                  "Parabéns!",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF2E3A59),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  "Você concluiu todas as fases!",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF2E3A59),
+                  ),
+                ),
+                SizedBox(height: 8),
+                Text(
+                  "Agora você já sabe usar o seu smartphone com muito mais confiança.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, color: Color(0xFF2E3A59)),
+                ),
+                SizedBox(height: 32),
+                ElevatedButton.icon(
+                  style: estiloBotaoFim(),
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => Inicial()),
+                      (route) => false,
+                    );
+                  },
+                  icon: Icon(Icons.home),
+                  label: Text(
+                    "Voltar ao início",
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

@@ -101,8 +101,7 @@ class _Etapa6Seguranca extends State<Etapa6Seguranca> {
                 cacheImagemTela = 900;
               }
 
-              // TODO: trocar o Placeholder pela tela que vem depois do último nível
-              return padronizacaoJogo(context, imagem, pergunta, (context) => fimdoquiz(context, 12, (context) => Placeholder()), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
+              return padronizacaoJogo(context, imagem, pergunta, (context) => fimConcluido(context), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
             },
           ),
         )

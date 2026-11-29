@@ -26,7 +26,7 @@ class _Etapa4Gov extends State<Etapa4Gov> {
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
   final pergunta = "Qual opção eu escolho se esqueci a minha senha?";
-  final opcao1 = Text("Continuar", style: TextStyle(fontSize: 17),);
+  final opcao1 = Text("Continuar", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Entrar", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Criar conta", style: TextStyle(fontSize: 18),);
   final opcao4 = Text("Esqueci a senha", style: TextStyle(fontSize: 16),);
