@@ -30,7 +30,10 @@ class _MiniJogosState extends State<MiniJogos> {
       'subtitulo': 'Chamadas e Contatos',
       'tela': const Etapa1Chamada(),
     },
-    {'titulo': 'Nível 2', 'subtitulo': 'Alarme', 'tela': const Etapa1Alarme()},
+    {
+      'titulo': 'Nível 2', 
+      'subtitulo': 'Alarme', 
+      'tela': const Etapa1Alarme()},
     {
       'titulo': 'Nível 3',
       'subtitulo': 'Whatsapp',
@@ -56,13 +59,29 @@ class _MiniJogosState extends State<MiniJogos> {
       'subtitulo': 'Instalação e desinstalação de apps',
       'tela': const Etapa1Apps(),
     },
-    {'titulo': 'Nível 8', 'subtitulo': 'GOV', 'tela': const Etapa1Gov()},
-    {'titulo': 'Nível 9', 'subtitulo': 'INSS', 'tela': const Etapa1Inss()},
-    {'titulo': 'Nível 10', 'subtitulo': 'Bancos', 'tela': const Etapa1Bancos()},
-    {'titulo': 'Nível 11', 'subtitulo': 'Uber', 'tela': const Etapa1Uber()},
+    {
+      'titulo': 'Nível 8', 
+      'subtitulo': 'GOV', 
+      'tela': const Etapa1Gov()
+    },
+    {
+      'titulo': 'Nível 9', 
+      'subtitulo': 'INSS', 
+      'tela': const Etapa1Inss()
+    },
+    {
+      'titulo': 'Nível 10', 
+      'subtitulo': 'Bancos', 
+      'tela': const Etapa1Bancos()
+    },
+    {
+      'titulo': 'Nível 11', 
+      'subtitulo': 'Uber', 
+      'tela': const Etapa1Uber()
+      },
     {
       'titulo': 'Nível 12',
-      'subtitulo': '(Extra), Segurança digital',
+      'subtitulo': 'Segurança',
       'tela': const Etapa1Seguranca(),
     },
   ];
@@ -131,7 +150,7 @@ class _MiniJogosState extends State<MiniJogos> {
                           mainAxisSpacing: 20,
                           crossAxisSpacing: 20,
                           childAspectRatio: 1.0,
-                        ),
+                        ),                   
                     itemCount: listaNiveis.length,
                     itemBuilder: (context, index) {
                       final nivelAtual = listaNiveis[index];
@@ -160,6 +179,7 @@ class _MiniJogosState extends State<MiniJogos> {
                               builder: (context) => nivelAtual['tela'],
                             ),
                           );
+                          
                         },
                       );
                     },

@@ -161,6 +161,7 @@ class _InicialState extends State<Inicial> {
                   ),
 
                   SizedBox(height: 8),
+                  
                   LinearProgressIndicator(
                     value: nivelUsuario / listaNiveis.length,
                     minHeight: 12,
