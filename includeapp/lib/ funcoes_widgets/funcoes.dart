@@ -35,15 +35,24 @@ void acerto(BuildContext context, Widget Function(BuildContext) navegar) {
 
 Future<void> nivelTerminou(int nivel) async {
   final user = FirebaseAuth.instance.currentUser;
+  if (user == null) return;
+
   try {
-    print("Nível $nivel terminou");
-    await FirebaseFirestore.instance
-                  .collection('users')
-                  .doc(user!.uid)               
-                  .update({
-                  'nivel': nivel + 1, 
-              });
+    final docRef = FirebaseFirestore.instance
+        .collection('users')
+        .doc(user.uid);
+
+    final doc = await docRef.get();
+    final int nivelAtual = (doc.data()?['nivel'] ?? 1) as int;
+    final int novoNivel = nivel + 1;
+
+    if (novoNivel > nivelAtual) {
+      await docRef.update({'nivel': novoNivel});
+      print("Nível $nivel concluído. Avançou para $novoNivel.");
+    } else {
+      print("Nível $nivel rejogado. Mantido no nível $nivelAtual.");
+    }
   } catch (erro) {
-    print("Erro ao atualizar o nível $nivel");
+    print("Erro ao atualizar o nível $nivel: $erro");
   }
 }

@@ -10,20 +10,23 @@ import 'package:flutter_tts/flutter_tts.dart';
 class BotaoNivel_MiniJogos extends StatelessWidget {
   final String titulo;
   final String subtitulo;
-  final VoidCallback aoClicar; // A ação que o botão vai executar
+  final VoidCallback aoClicar;
+  final bool bloqueado;
 
   const BotaoNivel_MiniJogos({
     super.key,
     required this.titulo,
     required this.subtitulo,
     required this.aoClicar,
+    this.bloqueado = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.blueAccent,
+        backgroundColor:
+            bloqueado ? Colors.grey.shade400 : Colors.blueAccent,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
@@ -33,6 +36,7 @@ class BotaoNivel_MiniJogos extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          if (bloqueado) const Icon(Icons.lock, size: 26),
           Text(
             titulo,
             textAlign: TextAlign.center,
