@@ -204,7 +204,7 @@ class _PerfilState extends State<Perfil> {
               telaSuperiorWidth = telaWidth * 0.80;
               telaInferiorWidth = telaWidth * 0.80;
               telaSuperiorHeight = telaHeight * 0.125;
-              telaInferiorHeight = telaHeight * 0.65;
+              telaInferiorHeight = telaHeight * 0.60;
               telaLeftPessoa = telaWidth * 0.03;
               telaTopPessoa = telaSuperiorHeight * 0.675;
               bolaPerfil = telaHeight * 0.075;

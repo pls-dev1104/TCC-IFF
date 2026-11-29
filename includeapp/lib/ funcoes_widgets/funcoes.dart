@@ -9,7 +9,9 @@ Color background = Color(0xFFFFFFFF);
 Color appbar = Color(0xFF2563EB);
 Color buttomNavigatorBar = Color(0xFFFFFFFF);
 Color linhaBorder = Colors.black;
-Color textButtomNavigatorBar = Colors.black;
+Color textoButtomNavigatorBar = Colors.black;
+Color textoTelaInicial = Colors.black;
+
 
 // Avisa o App quando as cores mudam (para ele se reconstruir)
 final ValueNotifier<int> temaNotifier = ValueNotifier(0);
@@ -20,7 +22,8 @@ void trocarCores() {
   appbar = appbar == Color(0xFF2563EB) ? Color(0xFF1E293B) : Color(0xFF2563EB);
   buttomNavigatorBar = buttomNavigatorBar == Color(0xFFFFFFFF) ? Color(0xFF1E293B) : Color(0xFFFFFFFF);
   linhaBorder = linhaBorder == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
-  textButtomNavigatorBar = textButtomNavigatorBar == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
+  textoButtomNavigatorBar = textoButtomNavigatorBar == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
+  textoTelaInicial = textoTelaInicial == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
   temaNotifier.value++; // dispara o rebuild do App
 }
 

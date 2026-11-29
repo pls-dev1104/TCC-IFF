@@ -131,44 +131,102 @@ class _InicialState extends State<Inicial> {
             }
             final infoNivelAtual = listaNiveis[nivelUsuario - 1];
 
-            return Center(
+            return Padding(
+              padding: EdgeInsets.all(20),
               child: Column(
-                mainAxisAlignment:
-                    MainAxisAlignment.center, // Centraliza verticalmente
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 40),
                   Text(
                     'Olá, ${dados['nome']}!',
-                    style: const TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w500,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w600,
+                      color: textoTelaInicial,
                     ),
                   ),
                   Text(
-                    'Seu nível é ${dados['nivel'] ?? 1}',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      color: Colors.grey,
-                      fontWeight: FontWeight.w500,
+                    'Vamos continuar aprendendo?',
+                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                  ),
+
+                  SizedBox(height: 24),
+
+                  Text(
+                    'Nível ${dados['nivel'] ?? 1} de ${listaNiveis.length}',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: textoTelaInicial,
                     ),
                   ),
-                  const SizedBox(height: 130),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 18.0),
-                    child: SizedBox(        
-                      width: 350,              
-                      height: 300,
-                      child: BotaoNivel_Inicial(
-                        titulo: infoNivelAtual['titulo'],
-                        subtitulo: infoNivelAtual['subtitulo'],
-                        aoClicar: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => infoNivelAtual['tela'],
+
+                  SizedBox(height: 8),
+                  LinearProgressIndicator(
+                    value: nivelUsuario / listaNiveis.length,
+                    minHeight: 12,
+                    borderRadius: BorderRadius.circular(10),
+                    color: Color(0xFF2563EB),
+                    backgroundColor: Colors.grey.withValues(alpha: 0.4),
+                  ),
+
+                  SizedBox(height: 32),
+
+                  AnimatedSwitcher(
+                    duration: Duration(milliseconds: 500),
+                    child: GestureDetector(
+                      key: ValueKey<int>(nivelUsuario),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => infoNivelAtual['tela'],
+                          ),
+                        );
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: appbar, 
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              infoNivelAtual['titulo'],
+                              style: TextStyle(
+                                fontSize: 30,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
                             ),
-                          );
-                        },
+
+                            SizedBox(height: 6),
+
+                            Text(
+                              infoNivelAtual['subtitulo'],
+                              style: TextStyle(fontSize: 19, color: Colors.white),
+                            ),
+
+                            SizedBox(height: 40),
+
+                            Row(
+                              children: [
+                                Text(
+                                  'Jogar',
+                                  style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                SizedBox(width: 8),
+                                Icon(Icons.arrow_forward_rounded, color: Colors.white),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -178,9 +236,9 @@ class _InicialState extends State<Inicial> {
           },
         ),
       ),
-      const MiniJogos(),
-      const Tutorial(),
-      const Perfil(),
+      MiniJogos(),
+      Tutorial(),
+      Perfil(),
       IA(nomeUsuario: nomeUsuario),
     ];
 
@@ -198,7 +256,7 @@ class _InicialState extends State<Inicial> {
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: buttomNavigatorBar,
         currentIndex: selecionado,
-        selectedItemColor: textButtomNavigatorBar,
+        selectedItemColor: textoButtomNavigatorBar,
         type: BottomNavigationBarType.fixed,
         onTap: (indice) {
           setState(() {
@@ -231,3 +289,5 @@ class _InicialState extends State<Inicial> {
     );
   }
 }
+
+// Widget novo: o cartão grande do nível atual
