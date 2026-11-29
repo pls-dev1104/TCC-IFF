@@ -192,7 +192,7 @@ class _PerfilState extends State<Perfil> {
               telaSuperiorWidth = telaWidth * 0.40;
               telaInferiorWidth = telaWidth * 0.40;
               telaSuperiorHeight = telaHeight * 0.15;
-              telaInferiorHeight = telaHeight * 0.70;
+              telaInferiorHeight = telaHeight * 0.625;
               telaLeftPessoa = telaWidth * 0.015;
               telaTopPessoa = telaSuperiorHeight * 0.60;
               bolaPerfil = telaHeight * 0.1;
@@ -230,7 +230,7 @@ class _PerfilState extends State<Perfil> {
                               height: telaSuperiorHeight,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.black),
+                                border: Border.all(color: linhaBorder),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: Row(
@@ -270,7 +270,7 @@ class _PerfilState extends State<Perfil> {
                           height: telaInferiorHeight,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            border: Border.all(color: Colors.black),
+                            border: Border.all(color: linhaBorder),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Row(

@@ -7,6 +7,9 @@ import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 //==
 Color background = Color(0xFFFFFFFF);
 Color appbar = Color(0xFF2563EB);
+Color buttomNavigatorBar = Color(0xFFFFFFFF);
+Color linhaBorder = Colors.black;
+Color textButtomNavigatorBar = Colors.black;
 
 // Avisa o App quando as cores mudam (para ele se reconstruir)
 final ValueNotifier<int> temaNotifier = ValueNotifier(0);
@@ -15,12 +18,13 @@ final ValueNotifier<int> temaNotifier = ValueNotifier(0);
 void trocarCores() {
   background = background == Color(0xFFFFFFFF) ? Color(0xFF0F172A) : Color(0xFFFFFFFF);
   appbar = appbar == Color(0xFF2563EB) ? Color(0xFF1E293B) : Color(0xFF2563EB);
+  buttomNavigatorBar = buttomNavigatorBar == Color(0xFFFFFFFF) ? Color(0xFF1E293B) : Color(0xFFFFFFFF);
+  linhaBorder = linhaBorder == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
+  textButtomNavigatorBar = textButtomNavigatorBar == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
   temaNotifier.value++; // dispara o rebuild do App
 }
 
 //Acerto
-
-
 void acerto(BuildContext context, Widget Function(BuildContext) navegar) {
   encerrarVoz();
   Navigator.push(context, MaterialPageRoute(builder: navegar));

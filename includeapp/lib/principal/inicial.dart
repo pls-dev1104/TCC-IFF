@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/configuracoes/perfil.dart';
 import 'package:includeapp/jogos/nivel1/etapa1Chamada.dart';
@@ -195,8 +196,9 @@ class _InicialState extends State<Inicial> {
       appBar: appBarExibida,
       body: paginas[selecionado],
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.white,
+        backgroundColor: buttomNavigatorBar,
         currentIndex: selecionado,
+        selectedItemColor: textButtomNavigatorBar,
         type: BottomNavigationBarType.fixed,
         onTap: (indice) {
           setState(() {

@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart'; // Importa o arquivo de widgets
 import 'package:includeapp/jogos/nivel1/etapa1Chamada.dart';
 import 'package:includeapp/jogos/nivel10/etapa1bancos.dart';
@@ -105,7 +106,7 @@ class _MiniJogosState extends State<MiniJogos> {
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.black),
+            border: Border.all(color: linhaBorder),
             borderRadius: BorderRadius.circular(20),
           ),
           child: GridView.builder(
