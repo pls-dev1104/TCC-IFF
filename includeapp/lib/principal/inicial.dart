@@ -289,5 +289,3 @@ class _InicialState extends State<Inicial> {
     );
   }
 }
-
-// Widget novo: o cartão grande do nível atual
