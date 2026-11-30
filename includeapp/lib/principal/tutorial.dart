@@ -24,6 +24,10 @@ class _TutorialState extends State<Tutorial> {
         .map((video) => YoutubePlayerController.fromVideoId(
           videoId: video[0],
           autoPlay: false,
+          params: YoutubePlayerParams(
+            showFullscreenButton: true,
+            strictRelatedVideos: true
+          )
         ))
         .toList();
   }
