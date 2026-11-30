@@ -11,9 +11,9 @@ class Tutorial extends StatefulWidget {
 
 class _TutorialState extends State<Tutorial> {
   final List<List<String>> videos = [
-    ["", "Tutorial"],
-    ["", "Tutorial"],
-    ["", "Tutorial"]
+    ["nO_XLgc0yTM", "Como jogar - Parte 1"],
+    ["3UQoDHkNCVc", "Como jogar - Parte 2"],
+    ["5ppDhQ2MHFk", "Como jogar - Parte 3"]
   ];
   late final List<YoutubePlayerController> guardadorDosVideos;
 
@@ -48,7 +48,7 @@ class _TutorialState extends State<Tutorial> {
                 padding: EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    Text(videos[i][1]),
+                    Text(videos[i][1], style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800), ),
                     SizedBox(height: 8),
                     YoutubePlayer(controller: guardadorDosVideos[i]),
                   ],
