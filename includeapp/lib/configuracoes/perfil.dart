@@ -241,6 +241,7 @@ class _PerfilState extends State<Perfil> {
                                     style: TextStyle(
                                       fontSize: fontSizePerfil,
                                       fontWeight: FontWeight.bold,
+                                      color: textoTelaInicial
                                     ),
                                   ),
                                 ],

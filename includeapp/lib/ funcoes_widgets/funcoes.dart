@@ -9,9 +9,14 @@ enum TemaModo { claro, escuro, altoContraste }
 TemaModo temaAtual = TemaModo.claro;
 
 Color background = const Color(0xFFFFFFFF);
+Color backgroundJogos1 = const Color(0xFFF5F7FA);
+Color backgroundJogos2 = const Color(0xFFE4E9F2);
+Color corBotaoJogos = Colors.blueAccent;
+Color corTextoBotao = Colors.white;
 Color appbar = const Color(0xFF2563EB);
 Color buttomNavigatorBar = const Color(0xFFFFFFFF);
 Color linhaBorder = Colors.black;
+Color textGeral = Colors.black;
 Color textoButtomNavigatorBar = Colors.black;
 Color textoTelaInicial = Colors.black;
 
@@ -22,6 +27,10 @@ void aplicarTema(TemaModo modo) {
   switch (modo) {
     case TemaModo.claro:
       background = const Color(0xFFFFFFFF);
+      backgroundJogos1 = Color(0xFFF5F7FA);
+      backgroundJogos2 = Color(0xFFE4E9F2);
+      corBotaoJogos = Colors.blueAccent;
+      corTextoBotao = Colors.white;
       appbar = const Color(0xFF2563EB);
       buttomNavigatorBar = const Color(0xFFFFFFFF);
       linhaBorder = Colors.black;
@@ -31,21 +40,29 @@ void aplicarTema(TemaModo modo) {
 
     case TemaModo.escuro:
       background = const Color(0xFF0F172A);
+      backgroundJogos1 = Color(0xFF1E293B);
+      backgroundJogos2 = Color(0xFF334155);
+      corBotaoJogos = Colors.blueAccent;
+      corTextoBotao = Colors.white;
       appbar = const Color(0xFF1E293B);
       buttomNavigatorBar = const Color(0xFF1E293B);
       linhaBorder = const Color(0xFFFFFFFF);
       textoButtomNavigatorBar = const Color(0xFFFFFFFF);
-      textoTelaInicial = const Color(0xFFFFFFFF);
+      textoTelaInicial = Colors.white;
       break;
 
     case TemaModo.altoContraste:
       // Padrão WCAG AAA: preto puro + amarelo
       background = const Color(0xFF000000);
-      appbar = const Color(0xFF000000);
-      buttomNavigatorBar = const Color(0xFF000000);
-      linhaBorder = const Color(0xFFFFFF00);      // amarelo
+      backgroundJogos1 = Color(0xFF1A1A1A);
+      backgroundJogos2 = Color(0xFF1A1A1A);
+      corBotaoJogos = Color(0xFF1A1A1A);
+      corTextoBotao = Colors.white;
+      appbar = Color(0xFF1A1A1A);
+      buttomNavigatorBar = const Color(0xFF1A1A1A);
+      linhaBorder = const Color(0xFFFFFF00);
       textoButtomNavigatorBar = const Color(0xFFFFFF00);
-      textoTelaInicial = const Color(0xFFFFFF00);
+      textoTelaInicial = Colors.white;
       break;
   }
 

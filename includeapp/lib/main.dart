@@ -50,7 +50,7 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = background == const Color(0xFF0F172A);
+    final bool isDark = temaAtual != TemaModo.claro;
 
     return MaterialApp(
       title: "IncludeApp",
@@ -58,6 +58,9 @@ class _AppState extends State<App> {
         brightness: isDark ? Brightness.dark : Brightness.light,
         appBarTheme: AppBarTheme(backgroundColor: appbar),        
         scaffoldBackgroundColor: background,
+        textTheme: ThemeData(
+          brightness: isDark ? Brightness.dark : Brightness.light,
+        ).textTheme.apply(bodyColor: textGeral, displayColor: textGeral),
       ),
       debugShowCheckedModeBanner: false,
       home: StreamBuilder<User?>(
