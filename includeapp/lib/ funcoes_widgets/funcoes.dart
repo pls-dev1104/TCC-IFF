@@ -4,29 +4,69 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 
-//==
-Color background = Color(0xFFFFFFFF);
-Color appbar = Color(0xFF2563EB);
-Color buttomNavigatorBar = Color(0xFFFFFFFF);
+enum TemaModo { claro, escuro, altoContraste }
+
+TemaModo temaAtual = TemaModo.claro;
+
+Color background = const Color(0xFFFFFFFF);
+Color appbar = const Color(0xFF2563EB);
+Color buttomNavigatorBar = const Color(0xFFFFFFFF);
 Color linhaBorder = Colors.black;
 Color textoButtomNavigatorBar = Colors.black;
 Color textoTelaInicial = Colors.black;
 
-
-// Avisa o App quando as cores mudam (para ele se reconstruir)
+// Avisa o App quando as cores mudam
 final ValueNotifier<int> temaNotifier = ValueNotifier(0);
 
-// Função que altera as duas cores
-void trocarCores() {
-  background = background == Color(0xFFFFFFFF) ? Color(0xFF0F172A) : Color(0xFFFFFFFF);
-  appbar = appbar == Color(0xFF2563EB) ? Color(0xFF1E293B) : Color(0xFF2563EB);
-  buttomNavigatorBar = buttomNavigatorBar == Color(0xFFFFFFFF) ? Color(0xFF1E293B) : Color(0xFFFFFFFF);
-  linhaBorder = linhaBorder == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
-  textoButtomNavigatorBar = textoButtomNavigatorBar == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
-  textoTelaInicial = textoTelaInicial == Colors.black ? Color(0xFFFFFFFF) : Colors.black;
-  temaNotifier.value++; // dispara o rebuild do App
+void aplicarTema(TemaModo modo) {
+  switch (modo) {
+    case TemaModo.claro:
+      background = const Color(0xFFFFFFFF);
+      appbar = const Color(0xFF2563EB);
+      buttomNavigatorBar = const Color(0xFFFFFFFF);
+      linhaBorder = Colors.black;
+      textoButtomNavigatorBar = Colors.black;
+      textoTelaInicial = Colors.black;
+      break;
+
+    case TemaModo.escuro:
+      background = const Color(0xFF0F172A);
+      appbar = const Color(0xFF1E293B);
+      buttomNavigatorBar = const Color(0xFF1E293B);
+      linhaBorder = const Color(0xFFFFFFFF);
+      textoButtomNavigatorBar = const Color(0xFFFFFFFF);
+      textoTelaInicial = const Color(0xFFFFFFFF);
+      break;
+
+    case TemaModo.altoContraste:
+      // Padrão WCAG AAA: preto puro + amarelo
+      background = const Color(0xFF000000);
+      appbar = const Color(0xFF000000);
+      buttomNavigatorBar = const Color(0xFF000000);
+      linhaBorder = const Color(0xFFFFFF00);      // amarelo
+      textoButtomNavigatorBar = const Color(0xFFFFFF00);
+      textoTelaInicial = const Color(0xFFFFFF00);
+      break;
+  }
+
+  temaAtual = modo;
+  temaNotifier.value++; // dispara rebuild
 }
 
+void trocarCores() {
+  final proximo = TemaModo
+      .values[(temaAtual.index + 1) % TemaModo.values.length];
+  aplicarTema(proximo);
+}
+
+
+void alternarAltoContraste() {
+  if (temaAtual == TemaModo.altoContraste) {
+    aplicarTema(TemaModo.claro);
+  } else {
+    aplicarTema(TemaModo.altoContraste);
+  }
+}
 //Acerto
 void acerto(BuildContext context, Widget Function(BuildContext) navegar) {
   encerrarVoz();
