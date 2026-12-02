@@ -199,7 +199,7 @@ class _InicialState extends State<Inicial> {
                               style: TextStyle(
                                 fontSize: 30,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: corTextoBotao,
                               ),
                             ),
 
@@ -207,7 +207,7 @@ class _InicialState extends State<Inicial> {
 
                             Text(
                               infoNivelAtual['subtitulo'],
-                              style: TextStyle(fontSize: 19, color: Colors.white),
+                              style: TextStyle(fontSize: 19, color: corTextoBotao),
                             ),
 
                             SizedBox(height: 40),
@@ -219,7 +219,7 @@ class _InicialState extends State<Inicial> {
                                   style: TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: corTextoBotao,
                                   ),
                                 ),
                                 SizedBox(width: 8),

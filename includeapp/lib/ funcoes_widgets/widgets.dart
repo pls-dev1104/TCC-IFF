@@ -25,7 +25,8 @@ class BotaoNivel_MiniJogos extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: bloqueado ? Colors.grey.shade400 : Colors.blueAccent,
+        backgroundColor:
+            bloqueado ? Colors.grey.shade400 : corBotaoJogos,
         foregroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
@@ -271,7 +272,7 @@ Widget padronizacaoJogo(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFFF5F7FA), Color(0xFFE4E9F2)],
+              colors: [backgroundJogos1, backgroundJogos2],
             ),
             borderRadius: BorderRadius.circular(28),
             boxShadow: [
@@ -464,7 +465,7 @@ Widget fimdoquiz(
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E3A59),
+                    color: textGeral,
                   ),
                 ),
                 SizedBox(height: 8),
@@ -563,7 +564,7 @@ Widget fimConcluido(BuildContext context) {
                 Text(
                   "Agora você já sabe usar o seu smartphone com muito mais confiança.",
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16, color: Color(0xFF2E3A59)),
+                  style: TextStyle(fontSize: 16, color: textGeral),
                 ),
                 SizedBox(height: 32),
                 ElevatedButton.icon(

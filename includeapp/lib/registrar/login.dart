@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
+import 'package:includeapp/ funcoes_widgets/funcoes.dart';
 import 'package:includeapp/principal/inicial.dart';
 import 'package:includeapp/registrar/authentication.dart';
 
@@ -47,7 +48,7 @@ class _LoginFormState extends State<LoginForm> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: <Widget>[
           TextFormField(
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               floatingLabelBehavior: FloatingLabelBehavior.auto,
               prefixIcon: Icon(Icons.email_outlined),
               labelText: 'Digite seu email',
@@ -55,8 +56,8 @@ class _LoginFormState extends State<LoginForm> {
                 borderRadius: BorderRadius.all(Radius.circular(16)),
                 
                 borderSide: BorderSide(
-                  color: Colors.black
-                )
+                  color: textGeral
+                ),
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -75,11 +76,11 @@ class _LoginFormState extends State<LoginForm> {
             decoration: InputDecoration(
               floatingLabelBehavior: FloatingLabelBehavior.auto,
               labelText: 'Digite sua senha',
-              prefixIcon: const Icon(Icons.lock_outline),
+              prefixIcon: Icon(Icons.lock_outline),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
                 borderSide: BorderSide(
-                  color: Colors.black
+                  color: textGeral
                 ),
               ),
               border: const OutlineInputBorder(

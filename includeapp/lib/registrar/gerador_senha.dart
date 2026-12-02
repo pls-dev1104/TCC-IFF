@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/principal/inicial.dart';
 import 'package:includeapp/registrar/authentication.dart';
+import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 
 class GeradorSenha extends StatefulWidget {
   final String nome;
@@ -150,42 +151,42 @@ class _GeradorSenhaState extends State<GeradorSenha> {
                         const SizedBox(height: 20),
                         ListTile(
                           leading: const Icon(Icons.email, color: Colors.blue),
-                          title: const Text(
+                          title: Text(
                             "Email Gerado",
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
-                              color: Colors.black,
+                              color: textGeral,
                             ),
                           ),
                           subtitle: Text(
                             emailGerado,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
-                              color: Colors.black,
+                              color: textGeral,
                             ),
                           ),
                         ),
                         const Divider(),
                         ListTile(
                           leading: const Icon(Icons.lock, color: Colors.blue),
-                          title: const Text(
+                          title: Text(
                             "Senha Sugerida (6 dígitos)",
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
                               letterSpacing: 2.0,
-                              color: Colors.black,
+                              color: textGeral,
                             ),
                           ),
                           subtitle: Text(
                             senhaGerada,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 16,
                               letterSpacing: 2.0,
-                              color: Colors.black,
+                              color: textGeral
                             ),
                           ),
                         ),
