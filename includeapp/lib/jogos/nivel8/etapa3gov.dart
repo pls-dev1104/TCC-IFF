@@ -28,7 +28,7 @@ class _Etapa3Gov extends State<Etapa3Gov> {
   final pergunta = "Depois de digitar o CPF, qual botão eu aperto para seguir para a senha?";
   final opcao1 = Text("Cancelar", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao3 = Text("Continuar", style: TextStyle(fontSize: 16),);
+  final opcao3 = Text("Continuar", style: TextStyle(fontSize: 15),);
   final opcao4 = Text("Criar conta", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {

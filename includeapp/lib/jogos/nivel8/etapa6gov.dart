@@ -26,11 +26,11 @@ class _Etapa6Gov extends State<Etapa6Gov> {
   bool escolhaCerta4 = false;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Onde eu aperto para sair da minha conta com segurança?";
-  final opcao1 = Text("Sair", style: TextStyle(fontSize: 20),);
-  final opcao2 = Text("Continuar", style: TextStyle(fontSize: 17),);
-  final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao4 = Text("Voltar", style: TextStyle(fontSize: 20),);
+  final pergunta = "Onde eu aperto para fechar o aplicativo do banco com segurança?";
+  final opcao1 = Text("Fechar\nAplicatico", style: TextStyle(fontSize: 16),);
+  final opcao2 = Text("Rever telas", style: TextStyle(fontSize: 20),);
+  final opcao3 = Text("Ativar login", style: TextStyle(fontSize: 20),);
+  final opcao4 = Text("gov.br", style: TextStyle(fontSize: 20),);
 
   void somAcerto() async {
     nivelTerminou(8);

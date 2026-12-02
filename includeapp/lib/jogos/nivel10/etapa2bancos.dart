@@ -81,7 +81,7 @@ class _Etapa2Bancos extends State<Etapa2Bancos> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

@@ -20,16 +20,16 @@ class _Etapa4Seguranca extends State<Etapa4Seguranca> {
   bool botao4 = false;
 
   bool escolhaCerta1 = false;
-  bool escolhaCerta2 = true;
+  bool escolhaCerta2 = false;
   bool escolhaCerta3 = false;
-  bool escolhaCerta4 = false;
+  bool escolhaCerta4 = true;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Alguém ligou dizendo ser do banco e pediu o código que chegou por SMS. O que eu faço?";
-  final opcao1 = Text("Passar o código", style: TextStyle(fontSize: 18),);
-  final opcao2 = Text("Desligar a ligação", style: TextStyle(fontSize: 18),);
-  final opcao3 = Text("Ficar na linha", style: TextStyle(fontSize: 18),);
-  final opcao4 = Text("Passar o CPF", style: TextStyle(fontSize: 18),);
+  final pergunta = "Onde eu aperto para entrar usando a minha digital?";
+  final opcao1 = Icon(Icons.wifi, size: 32);
+  final opcao2 = Icon(Icons.visibility_off, size: 32);
+  final opcao3 = Icon(Icons.block, size: 32);
+  final opcao4 = Icon(Icons.fingerprint, size: 32);
 
   void somAcerto() async {
     await tocar.stop();
@@ -81,7 +81,7 @@ class _Etapa4Seguranca extends State<Etapa4Seguranca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

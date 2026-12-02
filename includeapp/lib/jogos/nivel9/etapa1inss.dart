@@ -27,10 +27,9 @@ class _Etapa1Inss extends State<Etapa1Inss> {
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
   final pergunta = "Onde eu aperto para entrar no Meu INSS com a minha conta gov.br?";
   final opcao1 = Text("Entrar com gov.br", style: TextStyle(fontSize: 15),);
-  final opcao2 = Text("Agendar", style: TextStyle(fontSize: 18),);
-  final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao4 = Text("Sair", style: TextStyle(fontSize: 20),);
-
+  final opcao2 = Text("Novo Pedido", style: TextStyle(fontSize: 16),);
+  final opcao3 = Text("INSS Empresa", style: TextStyle(fontSize: 16),);
+  final opcao4 = Text("Serviços sem senha", style: TextStyle(fontSize: 14.5),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -82,7 +81,7 @@ class _Etapa1Inss extends State<Etapa1Inss> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 1"),
+      appBar: appBarWidgetMiniJogo(context, "Fase 1", etapaAtual: 1, totalEtapas: 8),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

@@ -27,7 +27,7 @@ class _Etapa5Gov extends State<Etapa5Gov> {
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
   final pergunta = "Onde eu aperto para ver os meus documentos digitais?";
   final opcao1 = Text("Serviços", style: TextStyle(fontSize: 18),);
-  final opcao2 = Text("Documentos", style: TextStyle(fontSize: 13),);
+  final opcao2 = Text("Carteira\nDocumentos", style: TextStyle(fontSize: 13),);
   final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
   final opcao4 = Text("Sair", style: TextStyle(fontSize: 20),);
 

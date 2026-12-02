@@ -1,7 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
-import 'package:includeapp/jogos/nivel12/etapa6seguranca.dart';
 
 class Etapa5Seguranca extends StatefulWidget {
 
@@ -20,18 +20,19 @@ class _Etapa5Seguranca extends State<Etapa5Seguranca> {
   bool botao4 = false;
 
   bool escolhaCerta1 = false;
-  bool escolhaCerta2 = false;
+  bool escolhaCerta2 = true;
   bool escolhaCerta3 = false;
-  bool escolhaCerta4 = true;
+  bool escolhaCerta4 = false;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Onde eu aperto para entrar usando a minha digital?";
-  final opcao1 = Icon(Icons.wifi, size: 32);
-  final opcao2 = Icon(Icons.visibility_off, size: 32);
-  final opcao3 = Icon(Icons.block, size: 32);
-  final opcao4 = Icon(Icons.fingerprint, size: 32);
+  final pergunta = "Em um Wi-Fi público, qual atitude é mais segura?";
+  final opcao1 = Text("Entrar no banco", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Evitar o banco", style: TextStyle(fontSize: 18),);
+  final opcao3 = Text("Digitar senhas", style: TextStyle(fontSize: 18),);
+  final opcao4 = Text("Pagar contas", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {
+    nivelTerminou(12);
     await tocar.stop();
     await tocar.play(AssetSource("som/acerto.mp3"), mode: PlayerMode.lowLatency);
   }
@@ -81,7 +82,7 @@ class _Etapa5Seguranca extends State<Etapa5Seguranca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 5", etapaAtual: 5, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 5", etapaAtual: 5, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
@@ -100,7 +101,7 @@ class _Etapa5Seguranca extends State<Etapa5Seguranca> {
                 cacheImagemTela = 900;
               }
 
-              return padronizacaoJogo(context, imagem, pergunta, (context) => Etapa6Seguranca(), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
+              return padronizacaoJogo(context, imagem, pergunta, (context) => fimConcluido(context), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
             },
           ),
         )

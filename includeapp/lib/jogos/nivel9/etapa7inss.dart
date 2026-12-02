@@ -1,17 +1,17 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
+import 'package:includeapp/jogos/nivel9/etapa8inss.dart';
 
-class Etapa6Seguranca extends StatefulWidget {
+class Etapa7Inss extends StatefulWidget {
 
-  const Etapa6Seguranca({super.key});
+  const Etapa7Inss({super.key});
 
   @override
-  State<Etapa6Seguranca> createState() => _Etapa6Seguranca();
+  State<Etapa7Inss> createState() => _Etapa7Inss();
 }
 
-class _Etapa6Seguranca extends State<Etapa6Seguranca> {
+class _Etapa7Inss extends State<Etapa7Inss> {
   final AudioPlayer tocar = AudioPlayer();
 
   bool botao1 = false;
@@ -20,19 +20,18 @@ class _Etapa6Seguranca extends State<Etapa6Seguranca> {
   bool botao4 = false;
 
   bool escolhaCerta1 = false;
-  bool escolhaCerta2 = true;
+  bool escolhaCerta2 = false;
   bool escolhaCerta3 = false;
-  bool escolhaCerta4 = false;
+  bool escolhaCerta4 = true;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Em um Wi-Fi público, qual atitude é mais segura?";
-  final opcao1 = Text("Entrar no banco", style: TextStyle(fontSize: 18),);
-  final opcao2 = Text("Evitar o banco", style: TextStyle(fontSize: 18),);
-  final opcao3 = Text("Digitar senhas", style: TextStyle(fontSize: 18),);
-  final opcao4 = Text("Pagar contas", style: TextStyle(fontSize: 18),);
+  final pergunta = "Onde eu aperto para ver o meu perfil?";
+  final opcao1 = Text("Pesquisar", style: TextStyle(fontSize: 16.5),);
+  final opcao2 = Text("Notificação", style: TextStyle(fontSize: 14),);
+  final opcao3 = Text("Menu", style: TextStyle(fontSize: 20),);
+  final opcao4 = Icon(Icons.account_circle_rounded);
 
   void somAcerto() async {
-    nivelTerminou(12);
     await tocar.stop();
     await tocar.play(AssetSource("som/acerto.mp3"), mode: PlayerMode.lowLatency);
   }
@@ -82,7 +81,7 @@ class _Etapa6Seguranca extends State<Etapa6Seguranca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 6", etapaAtual: 6, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 7", etapaAtual: 7, totalEtapas: 8),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
@@ -101,7 +100,7 @@ class _Etapa6Seguranca extends State<Etapa6Seguranca> {
                 cacheImagemTela = 900;
               }
 
-              return padronizacaoJogo(context, imagem, pergunta, (context) => fimConcluido(context), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
+              return padronizacaoJogo(context, imagem, pergunta, (context) => Etapa8Inss(), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
             },
           ),
         )

@@ -19,17 +19,17 @@ class _Etapa3Seguranca extends State<Etapa3Seguranca> {
   bool botao3 = false;
   bool botao4 = false;
 
-  bool escolhaCerta1 = true;
-  bool escolhaCerta2 = false;
+  bool escolhaCerta1 = false;
+  bool escolhaCerta2 = true;
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Qual símbolo na barra do navegador mostra que o site é seguro?";
-  final opcao1 = Icon(Icons.lock_outline, size: 32);
-  final opcao2 = Icon(Icons.warning_amber_outlined, size: 32);
-  final opcao3 = Icon(Icons.block, size: 32);
-  final opcao4 = Icon(Icons.close, size: 32);
+  final pergunta = "Alguém ligou dizendo ser do banco e pediu o código que chegou por SMS. O que eu faço?";
+  final opcao1 = Text("Passar o código", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Desligar a ligação", style: TextStyle(fontSize: 18),);
+  final opcao3 = Text("Ficar na linha", style: TextStyle(fontSize: 18),);
+  final opcao4 = Text("Passar o CPF", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -81,7 +81,7 @@ class _Etapa3Seguranca extends State<Etapa3Seguranca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 3", etapaAtual: 3, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 3", etapaAtual: 3, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
