@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel1/etapa5Chamada.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -17,6 +18,7 @@ class Etapa4Chamada extends StatefulWidget {
 class _Etapa4Chamada extends State<Etapa4Chamada> {
   double visibilidade = 0;
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -28,7 +30,7 @@ class _Etapa4Chamada extends State<Etapa4Chamada> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/TelaDrowerChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/TelaDrowerChamada.jpg');
   final pergunta = "Qual desses 4 devo apertar para entrar na aba de contatos?";
   final opcao1 = Icon(Icons.replay, size: 30);
   final opcao2 = Icon(Icons.settings_outlined, size: 30);

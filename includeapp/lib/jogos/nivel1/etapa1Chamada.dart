@@ -1,8 +1,10 @@
 // ignore_for_file: file_names
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel1/etapa2Chamada.dart';
+
 
 class Etapa1Chamada extends StatefulWidget {
 
@@ -14,6 +16,7 @@ class Etapa1Chamada extends StatefulWidget {
 
 class _Etapa1Chamada extends State<Etapa1Chamada> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,7 +28,7 @@ class _Etapa1Chamada extends State<Etapa1Chamada> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaInicialChamada.jpg');
   final pergunta = "Onde devo clicar para entrar na tela de discar?";
   final opcao1 = Icon(Icons.dialpad, size: 30);
   final opcao2 = Icon(Icons.home_filled, size: 30);

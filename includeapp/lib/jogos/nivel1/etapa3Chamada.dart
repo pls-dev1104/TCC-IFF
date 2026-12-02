@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel1/etapa4Chamada.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -17,6 +18,7 @@ class Etapa3Chamada extends StatefulWidget {
 class _Etapa3Chamada extends State<Etapa3Chamada> {
   double visibilidade = 0;
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -28,7 +30,7 @@ class _Etapa3Chamada extends State<Etapa3Chamada> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaInicialChamada.jpg.');
   final pergunta = "Qual ícone me permite acessar a \nparte dos contato?";
   final opcao1 = Icon(Icons.group_add_outlined, size: 30);
   final opcao2 = Icon(Icons.home_filled, size: 30);

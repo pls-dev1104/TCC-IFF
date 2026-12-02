@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel4/etapa5google.dart';
 
@@ -13,6 +14,7 @@ class Etapa4Google extends StatefulWidget {
 
 class _Etapa4Google extends State<Etapa4Google> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa4Google extends State<Etapa4Google> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
   final pergunta = "Onde devo apertar para criar um endereço de e-mail?";
   final opcao1 = Text("Na 1º bolinha", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("No 2º bolinha", style: TextStyle(fontSize: 16),);

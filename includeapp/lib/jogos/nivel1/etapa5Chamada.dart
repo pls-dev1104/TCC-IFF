@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel1/etapa6Chamada.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -16,6 +17,7 @@ class Etapa5Chamada extends StatefulWidget {
 class _Etapa5Chamada extends State<Etapa5Chamada> {
   double visibilidade = 0;
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -27,7 +29,7 @@ class _Etapa5Chamada extends State<Etapa5Chamada> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaContatosChamadas.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaContatosChamadas.jpg');
   final pergunta = "Onde devo apertar para criar \num novo contato?";
   final opcao1 = Icon(Icons.person, size: 30);
   final opcao2 = Icon(Icons.person_add_alt_1_outlined, size: 30);

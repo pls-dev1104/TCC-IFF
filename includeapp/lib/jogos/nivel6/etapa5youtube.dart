@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel6/etapa6youtube.dart';
 
@@ -13,6 +14,7 @@ class Etapa5Youtube extends StatefulWidget {
 
 class _Etapa5Youtube extends State<Etapa5Youtube> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa5Youtube extends State<Etapa5Youtube> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
   final pergunta = "Onde eu aperto para ver os canais que eu sigo?";
   final opcao1 = Icon(Icons.home_filled, size: 32);
   final opcao2 = Icon(Icons.history, size: 32);

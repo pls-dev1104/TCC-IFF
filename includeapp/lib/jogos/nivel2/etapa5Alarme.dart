@@ -2,6 +2,7 @@
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel2/etapa6Alarme.dart';
 
@@ -15,6 +16,7 @@ class Etapa5Alarme extends StatefulWidget {
 
 class _Etapa5Alarme extends State<Etapa5Alarme> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -26,7 +28,7 @@ class _Etapa5Alarme extends State<Etapa5Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
   final pergunta = "Onde vou ao cronômetro?";
   final opcao1 = Icon(Icons.alarm, size: 30);
   final opcao2 = Icon(Icons.language, size: 30);

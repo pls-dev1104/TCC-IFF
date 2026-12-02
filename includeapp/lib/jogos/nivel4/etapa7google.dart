@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel5/Etapa1LoginGoogle.dart';
@@ -14,6 +15,7 @@ class Etapa7Google extends StatefulWidget {
 
 class _Etapa7Google extends State<Etapa7Google> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,7 +27,7 @@ class _Etapa7Google extends State<Etapa7Google> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
   final pergunta = "Onde eu aperto para fazer minha pesquisa usando sua voz?";
   final opcao1 = Icon(Icons.add, size: 32);
   final opcao2 = Icon(Icons.search, size: 32);

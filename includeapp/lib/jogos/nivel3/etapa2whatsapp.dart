@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel3/etapa3whatsapp.dart';
 
@@ -13,6 +14,7 @@ class Etapa2Whatsapp extends StatefulWidget {
 
 class _Etapa2Whatsapp extends State<Etapa2Whatsapp> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa2Whatsapp extends State<Etapa2Whatsapp> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
   final pergunta = "Onde eu posso escrever a minha resposta?";
   final opcao1 = Icon(Icons.attach_file, size: 32);
   final opcao2 = Icon(Icons.camera_alt_outlined, size: 32);

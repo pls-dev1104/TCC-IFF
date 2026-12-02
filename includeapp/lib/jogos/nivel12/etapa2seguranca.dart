@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel12/etapa3seguranca.dart';
 
@@ -13,6 +14,7 @@ class Etapa2Seguranca extends StatefulWidget {
 
 class _Etapa2Seguranca extends State<Etapa2Seguranca> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa2Seguranca extends State<Etapa2Seguranca> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/.jpg');
   final pergunta = "Qual destas senhas é a mais segura?";
   final opcao1 = Text("123456", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("12/05/1950", style: TextStyle(fontSize: 13.5),);

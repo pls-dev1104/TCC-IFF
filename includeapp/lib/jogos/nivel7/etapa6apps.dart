@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel8/etapa1gov.dart';
@@ -14,6 +15,7 @@ class Etapa6Apps extends StatefulWidget {
 
 class _Etapa6Apps extends State<Etapa6Apps> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,7 +27,7 @@ class _Etapa6Apps extends State<Etapa6Apps> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
   final pergunta = "Onde eu aperto para colocar a versão mais nova do aplicativo?";
   final opcao1 = Text("Desinstalar", style: TextStyle(fontSize: 14.5),);
   final opcao2 = Text("Abrir", style: TextStyle(fontSize: 20),);

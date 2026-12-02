@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel12/etapa1seguranca.dart';
@@ -15,6 +16,7 @@ class Etapa6Uber extends StatefulWidget {
 
 class _Etapa6Uber extends State<Etapa6Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -26,7 +28,7 @@ class _Etapa6Uber extends State<Etapa6Uber> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
   final pergunta = "Onde eu aperto para dar nota ao motorista no final da corrida?";
   final opcao1 = Icon(Icons.share, size: 32);
   final opcao2 = Icon(Icons.close, size: 32);

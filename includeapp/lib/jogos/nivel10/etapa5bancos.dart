@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa1uber.dart';
 
@@ -13,6 +14,7 @@ class Etapa5Bancos extends StatefulWidget {
 
 class _Etapa5Bancos extends State<Etapa5Bancos> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa5Bancos extends State<Etapa5Bancos> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/.jpg');
   final pergunta = "Qual opção eu escolho para bloquear o meu cartão se eu o perder?";
   final opcao1 = Text("Pix", style: TextStyle(fontSize: 22),);
   final opcao2 = Text("Cartões", style: TextStyle(fontSize: 20),);

@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel4/etapa1google.dart';
@@ -14,6 +15,7 @@ class Etapa5Whatsapp extends StatefulWidget {
 
 class _Etapa5Whatsapp extends State<Etapa5Whatsapp> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,7 +27,7 @@ class _Etapa5Whatsapp extends State<Etapa5Whatsapp> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
   final pergunta = "Onde eu mando um áudio?";
   final opcao1 = Icon(Icons.videocam_outlined, size: 32);
   final opcao2 = Icon(Icons.mic, size: 32);

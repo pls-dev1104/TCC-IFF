@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel3/etapa2whatsapp.dart';
 
@@ -13,6 +14,7 @@ class Etapa1Whatsapp extends StatefulWidget {
 
 class _Etapa1Whatsapp extends State<Etapa1Whatsapp> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa1Whatsapp extends State<Etapa1Whatsapp> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
   final pergunta = "Como eu seleciono a pessoa para conversar com o 'Amigo do Colégio'?";
   final opcao1 = Icon(Icons.account_circle, size: 32);
   final opcao2 = Icon(Icons.messenger, size: 32);

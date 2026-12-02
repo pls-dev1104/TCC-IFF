@@ -2,6 +2,7 @@
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel2/etapa5Alarme.dart';
 
@@ -15,6 +16,7 @@ class Etapa4Alarme extends StatefulWidget {
 
 class _Etapa4Alarme extends State<Etapa4Alarme> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -26,7 +28,7 @@ class _Etapa4Alarme extends State<Etapa4Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
   final pergunta = "Após configurar o horário e seu nome, onde eu crio o alarme?";
   final opcao1 = Text("Novo Alarme", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Toque", style: TextStyle(fontSize: 24));

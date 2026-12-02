@@ -1,9 +1,11 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel1/etapa3Chamada.dart';
 import 'package:audioplayers/audioplayers.dart';
+
 
 class Etapa2Chamada extends StatefulWidget {
 
@@ -16,6 +18,7 @@ class Etapa2Chamada extends StatefulWidget {
 class _Etapa2ChamadaState extends State<Etapa2Chamada> {
   double visibilidade = 0;
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -27,7 +30,7 @@ class _Etapa2ChamadaState extends State<Etapa2Chamada> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaDiscarNumero.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaDiscarNumero.jpg');
   final pergunta = "Depois de digitar o número, qual botão devo apertar para realizar a chamada?";
   final opcao1 = Icon(Icons.home_filled, size: 30);
   final opcao2 = Text("Ligar", style: TextStyle(fontSize: 25),);

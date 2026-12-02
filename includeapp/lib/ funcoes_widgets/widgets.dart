@@ -5,7 +5,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 //==
 
-//Widget que cria os botoes 
+//Widget que cria os botoes
 // ignore: camel_case_types
 class BotaoNivel_MiniJogos extends StatelessWidget {
   final String titulo;
@@ -25,12 +25,9 @@ class BotaoNivel_MiniJogos extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor:
-            bloqueado ? Colors.grey.shade400 : Colors.blueAccent,
+        backgroundColor: bloqueado ? Colors.grey.shade400 : Colors.blueAccent,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
       onPressed: aoClicar,
       child: Column(
@@ -40,10 +37,7 @@ class BotaoNivel_MiniJogos extends StatelessWidget {
           Text(
             titulo,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
           Text(
@@ -78,9 +72,7 @@ class BotaoNivel_Inicial extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.blueAccent,
         foregroundColor: Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
       onPressed: aoClicar,
       child: Column(
@@ -89,10 +81,7 @@ class BotaoNivel_Inicial extends StatelessWidget {
           Text(
             titulo,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 5),
           Text(
@@ -106,7 +95,6 @@ class BotaoNivel_Inicial extends StatelessWidget {
   }
 }
 
-
 //===
 
 PreferredSizeWidget appBarWidget(
@@ -117,7 +105,7 @@ PreferredSizeWidget appBarWidget(
   return AppBar(
     centerTitle: true,
     title: Text(titulo, style: TextStyle(color: Colors.white)),
-    iconTheme: IconThemeData(color: Colors.white),    
+    iconTheme: IconThemeData(color: Colors.white),
   );
 }
 
@@ -141,9 +129,14 @@ PreferredSizeWidget appBarWidgetMiniJogo(
     centerTitle: true,
     leading: IconButton(
       onPressed: () {
-        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => Inicial()),(_) => false);
-      }, 
-      icon: Icon(Icons.close, size: 24,)),
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => Inicial()),
+          (_) => false,
+        );
+      },
+      icon: Icon(Icons.close, size: 24),
+    ),
     title: Text(titulo, style: TextStyle(color: Colors.white)),
     iconTheme: IconThemeData(color: Colors.white),
     bottom: mostrarProgresso
@@ -294,20 +287,34 @@ Widget padronizacaoJogo(
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(18),
-                child: Image.asset(
+                child: Image.network(
                   pImagem,
                   width: pImagemTela,
                   cacheWidth: pCacheImagemTela,
+                  // Mostra um loading enquanto a imagem baixa:
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return SizedBox(
+                      width: pImagemTela,
+                      height: pImagemTela,
+                      child: const Center(child: CircularProgressIndicator()),
+                    );
+                  },
+                  // Mostra um ícone de erro caso a imagem não carregue (ex: sem internet):
+                  errorBuilder: (context, error, stackTrace) {
+                    return Icon(
+                      Icons.broken_image,
+                      size: pImagemTela,
+                      color: Colors.grey,
+                    );
+                  },
                 ),
               ),
 
               SizedBox(height: 16),
 
               Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 14,
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
@@ -335,12 +342,17 @@ Widget padronizacaoJogo(
               ElevatedButton.icon(
                 onPressed: lerPergunta,
                 icon: Icon(Icons.volume_up_rounded, size: 28),
-                label: Text('Ouvir', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),),
+                label: Text(
+                  'Ouvir',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xFF4F6BED),
                   foregroundColor: Colors.white,
                   padding: EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
                   elevation: 6,
                   shadowColor: Color(0x804F6BED),
                 ),
@@ -428,7 +440,7 @@ ButtonStyle estiloBotaoFim() {
 }
 
 Widget fimdoquiz(
-  BuildContext context, 
+  BuildContext context,
   int nivel, [
   Widget Function(BuildContext)? proximaTela,
 ]) {
@@ -440,9 +452,7 @@ Widget fimdoquiz(
           child: Container(
             margin: EdgeInsets.all(16),
             padding: EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(28)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -471,13 +481,17 @@ Widget fimdoquiz(
                     onPressed: () {
                       Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(builder: proximaTela), (route) => false,
+                        MaterialPageRoute(builder: proximaTela),
+                        (route) => false,
                       );
                     },
                     icon: Icon(Icons.arrow_forward),
                     label: Text(
                       "Próxima fase",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   SizedBox(height: 16),
@@ -516,13 +530,15 @@ Widget fimConcluido(BuildContext context) {
           child: Container(
             margin: EdgeInsets.all(16),
             padding: EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-            ),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(28)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.workspace_premium, size: 120, color: Color(0xFFF59E0B)),
+                Icon(
+                  Icons.workspace_premium,
+                  size: 120,
+                  color: Color(0xFFF59E0B),
+                ),
                 SizedBox(height: 16),
                 Text(
                   "Parabéns!",

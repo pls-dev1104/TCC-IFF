@@ -2,6 +2,7 @@
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel2/etapa4Alarme.dart';
 
@@ -15,6 +16,7 @@ class Etapa3Alarme extends StatefulWidget {
 
 class _Etapa3Alarme extends State<Etapa3Alarme> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -26,7 +28,7 @@ class _Etapa3Alarme extends State<Etapa3Alarme> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
   final pergunta = "Onde eu coloco o\nnome do alarme?";
   final opcao1 = Text("Tocar uma vez", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Nome do Alarme", style: TextStyle(fontSize: 18));

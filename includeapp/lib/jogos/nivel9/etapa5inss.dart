@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel9/etapa6inss.dart';
  
@@ -13,6 +14,7 @@ class Etapa5Inss extends StatefulWidget {
  
 class _Etapa5Inss extends State<Etapa5Inss> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
  
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa5Inss extends State<Etapa5Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
   final pergunta = "Onde eu aperto para ver mais serviços do Meu INSS?";
   final opcao1 = Text("Novo Pedido", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Mais Serviços", style: TextStyle(fontSize: 16),);

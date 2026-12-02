@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel8/etapa3gov.dart';
 
@@ -13,6 +14,7 @@ class Etapa2Gov extends StatefulWidget {
 
 class _Etapa2Gov extends State<Etapa2Gov> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa2Gov extends State<Etapa2Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
   final pergunta = "Onde eu digito o meu CPF para entrar?";
   final opcao1 = Text("Número do CPF", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Senha", style: TextStyle(fontSize: 20),);

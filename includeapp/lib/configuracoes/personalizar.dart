@@ -3,8 +3,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class Personalizar extends StatefulWidget {

@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel9/etapa4inss.dart';
  
@@ -13,6 +14,7 @@ class Etapa3Inss extends StatefulWidget {
  
 class _Etapa3Inss extends State<Etapa3Inss> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
  
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa3Inss extends State<Etapa3Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
   final pergunta = "Para chegar ao extrato de pagamento do meu benefício, onde eu aperto agora?";
   final opcao1 = Text("Comprovante", style: TextStyle(fontSize: 12),);
   final opcao2 = Text("Extratos", style: TextStyle(fontSize: 18),);

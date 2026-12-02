@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa6uber.dart';
 
@@ -13,6 +14,7 @@ class Etapa5Uber extends StatefulWidget {
 
 class _Etapa5Uber extends State<Etapa5Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa5Uber extends State<Etapa5Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
   final pergunta = "Onde eu aperto para cancelar a corrida se eu desistir?";
   final opcao1 = Text("Cancelar corrida", style: TextStyle(fontSize: 17),);
   final opcao2 = Text("Confirmar corrida", style: TextStyle(fontSize: 16),);

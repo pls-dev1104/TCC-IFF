@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel4/etapa2google.dart';
 
@@ -13,6 +14,7 @@ class Etapa1Google extends StatefulWidget {
 
 class _Etapa1Google extends State<Etapa1Google> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa1Google extends State<Etapa1Google> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
   final pergunta = "Onde eu aperto para criar minha conta?";
   final opcao1 = Text("E-mail", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Telefone", style: TextStyle(fontSize: 18),);

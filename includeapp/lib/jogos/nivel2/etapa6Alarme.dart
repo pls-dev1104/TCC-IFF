@@ -2,6 +2,7 @@
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel3/etapa1whatsapp.dart';
@@ -16,6 +17,7 @@ class Etapa6Alarme extends StatefulWidget {
 
 class _Etapa6Alarme extends State<Etapa6Alarme> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -27,7 +29,7 @@ class _Etapa6Alarme extends State<Etapa6Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
   final pergunta = "Para desativar o alarme de 5:20, onde devo apertar?";
   final opcao1 = Text("5:20", style: TextStyle(fontSize: 24),);
   final opcao2 = Icon(Icons.more_vert, size: 35);

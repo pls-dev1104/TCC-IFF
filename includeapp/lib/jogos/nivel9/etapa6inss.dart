@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel9/etapa7inss.dart';
  
@@ -13,6 +14,7 @@ class Etapa6Inss extends StatefulWidget {
  
 class _Etapa6Inss extends State<Etapa6Inss> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
  
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa6Inss extends State<Etapa6Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
   final pergunta = "Onde eu aperto para ver o calendário de pagamento?";
   final opcao1 = Text("Calendário Pagamento", style: TextStyle(fontSize: 14),);
   final opcao2 = Text("Prova de Vida", style: TextStyle(fontSize: 16),);

@@ -1,5 +1,6 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel5/Etapa4LoginGoogle.dart';
 
@@ -13,6 +14,7 @@ class Etapa3LoginGoogle extends StatefulWidget {
 
 class _Etapa3LoginGoogle extends State<Etapa3LoginGoogle> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa3LoginGoogle extends State<Etapa3LoginGoogle> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/.jpg');
   final pergunta = "Depois de digitar o e-mail, qual botão eu aperto para seguir para a senha?";
   final opcao1 = Text("Criar conta", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Esqueci o e-mail", style: TextStyle(fontSize: 16),);

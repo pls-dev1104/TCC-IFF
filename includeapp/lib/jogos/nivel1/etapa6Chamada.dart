@@ -1,6 +1,7 @@
 // ignore_for_file: file_names
 
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -17,6 +18,7 @@ class Etapa6Chamada extends StatefulWidget {
 class _Etapa6Chamada extends State<Etapa6Chamada> {
   double visibilidade = 0;
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -28,7 +30,7 @@ class _Etapa6Chamada extends State<Etapa6Chamada> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level1/telaAdicionarNovoContato.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaAdicionarNovoContato.jpg');
   final pergunta = "Insira as informações e onde você salvará o contato?";
   final opcao1 = Text("Salvar", style: TextStyle(fontSize: 22),);
   final opcao2 = Icon(Icons.star_border, size: 30);
