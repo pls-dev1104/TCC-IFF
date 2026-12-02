@@ -26,7 +26,7 @@ class _Etapa6Gov extends State<Etapa6Gov> {
   bool escolhaCerta4 = false;
 
   final imagem = "assets/imagem/jogosImagem/level1/telaInicialChamada.jpg";
-  final pergunta = "Onde eu aperto para fechar o aplicativo do banco com segurança?";
+  final pergunta = "Onde eu aperto para fechar o aplicativo do gov.br com segurança?";
   final opcao1 = Text("Fechar\nAplicatico", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Rever telas", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Ativar login", style: TextStyle(fontSize: 20),);
