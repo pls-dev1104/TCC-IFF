@@ -26,7 +26,7 @@ class _Etapa2Google extends State<Etapa2Google> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/2G.jpg');
   final pergunta = "Onde eu aperto para inserir as informações?";
   final opcao1 = Text("Sobre as caixas", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Avançar", style: TextStyle(fontSize: 20),);

@@ -26,7 +26,7 @@ class _Etapa5Google extends State<Etapa5Google> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/5G.jpg');
   final pergunta = "Onde eu aperto para criar minha senha?";
   final opcao1 = Text("Mostrar senha", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Senha", style: TextStyle(fontSize: 20),);

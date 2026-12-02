@@ -26,7 +26,7 @@ class _Etapa1Apps extends State<Etapa1Apps> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/1PS.jpg');
   final pergunta = "Onde eu aperto para abrir a loja onde baixo novos aplicativos?";
   final opcao1 = Text("Câmera", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Play Store", style: TextStyle(fontSize: 20),);

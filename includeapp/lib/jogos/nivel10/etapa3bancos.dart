@@ -26,7 +26,7 @@ class _Etapa3Bancos extends State<Etapa3Bancos> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/1B_2B_3B_5B.jpg');
   final pergunta = "Onde eu aperto para pagar lendo um QR Code?";
   final opcao1 = Icon(Icons.qr_code_scanner, size: 32);
   final opcao2 = Icon(Icons.search, size: 32);

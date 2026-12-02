@@ -28,7 +28,7 @@ class _Etapa1Alarme extends State<Etapa1Alarme> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/1_5Alarme.jpg');
   final pergunta = "Onde devo apertar para criar um novo alarme?";
   final opcao1 = Icon(Icons.add, size: 30);
   final opcao2 = Icon(Icons.alarm, size: 30);

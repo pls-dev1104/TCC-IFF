@@ -26,7 +26,7 @@ class _Etapa6Inss extends State<Etapa6Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/6INSS.jpg');
   final pergunta = "Onde eu aperto para ver o calendário de pagamento?";
   final opcao1 = Text("Calendário Pagamento", style: TextStyle(fontSize: 14),);
   final opcao2 = Text("Prova de Vida", style: TextStyle(fontSize: 16),);

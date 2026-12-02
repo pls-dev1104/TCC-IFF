@@ -26,9 +26,9 @@ class _Etapa4Youtube extends State<Etapa4Youtube> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/2Y_3Y_4Y_6Y.jpg');
   final pergunta = "Qual botão eu aperto para compartilhar o vídeo com um amigo?";
-  final opcao1 = Icon(Icons.share, size: 32);
+  final opcao1 = Icon(Icons.shortcut, size: 32);
   final opcao2 = Icon(Icons.thumb_up_outlined, size: 32);
   final opcao3 = Icon(Icons.download, size: 32);
   final opcao4 = Icon(Icons.subscriptions_outlined, size: 32);

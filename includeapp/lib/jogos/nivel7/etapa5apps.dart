@@ -26,7 +26,7 @@ class _Etapa5Apps extends State<Etapa5Apps> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/4PS_5PS.jpg');
   final pergunta = "Qual botão eu aperto para apagar o aplicativo do celular?";
   final opcao1 = Text("Abrir", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Desinstalar", style: TextStyle(fontSize: 14.5),);

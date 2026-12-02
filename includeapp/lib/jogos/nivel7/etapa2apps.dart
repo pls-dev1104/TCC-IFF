@@ -26,9 +26,9 @@ class _Etapa2Apps extends State<Etapa2Apps> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/2PS.jpg');
   final pergunta = "Onde eu escrevo o nome do aplicativo que quero encontrar?";
-  final opcao1 = Text("Pesquisar apps e jogos", style: TextStyle(fontSize: 13),);
+  final opcao1 = Text("Pesquisar\napps e\njogos", style: TextStyle(fontSize: 12),);
   final opcao2 = Icon(Icons.apps, size: 32);
   final opcao3 = Text("Atualizar", style: TextStyle(fontSize: 18),);
   final opcao4 = Icon(Icons.menu, size: 32);

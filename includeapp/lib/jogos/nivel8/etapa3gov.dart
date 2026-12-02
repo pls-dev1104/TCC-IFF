@@ -26,7 +26,7 @@ class _Etapa3Gov extends State<Etapa3Gov> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/3Gov.jpg');
   final pergunta = "Depois de digitar o CPF, qual botão eu aperto para seguir para a senha?";
   final opcao1 = Text("Cancelar", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Ajuda", style: TextStyle(fontSize: 20),);

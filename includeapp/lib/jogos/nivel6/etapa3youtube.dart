@@ -26,7 +26,7 @@ class _Etapa3Youtube extends State<Etapa3Youtube> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/2Y_3Y_4Y_6Y.jpg');
   final pergunta = "Onde eu aperto para curtir o vídeo?";
   final opcao1 = Icon(Icons.thumb_down_outlined, size: 32);
   final opcao2 = Icon(Icons.share, size: 32);

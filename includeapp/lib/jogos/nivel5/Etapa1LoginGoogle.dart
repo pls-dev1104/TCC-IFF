@@ -1,8 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:includeapp/jogos/nivel5/Etapa2LoginGoogle.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
-import 'package:includeapp/jogos/nivel5/Etapa2LoginGoogle.dart';
 
 class Etapa1LoginGoogle extends StatefulWidget {
 
@@ -26,7 +26,7 @@ class _Etapa1LoginGoogle extends State<Etapa1LoginGoogle> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/1LG_3LG.jpg');
   final pergunta = "Onde devo colocar o e-mail da minha conta para realizar o login";
   final opcao1 = Text("Criar conta", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Google", style: TextStyle(fontSize: 20),);
@@ -83,7 +83,7 @@ class _Etapa1LoginGoogle extends State<Etapa1LoginGoogle> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 1", etapaAtual: 1, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 1", etapaAtual: 1, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

@@ -26,7 +26,7 @@ class _Etapa1Google extends State<Etapa1Google> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/1G.jpg');
   final pergunta = "Onde eu aperto para criar minha conta?";
   final opcao1 = Text("E-mail", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Telefone", style: TextStyle(fontSize: 18),);

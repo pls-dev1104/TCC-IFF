@@ -28,7 +28,7 @@ class _Etapa4Alarme extends State<Etapa4Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/2_3_4Alarme.jpg');
   final pergunta = "Após configurar o horário e seu nome, onde eu crio o alarme?";
   final opcao1 = Text("Novo Alarme", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Toque", style: TextStyle(fontSize: 24));

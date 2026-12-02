@@ -28,7 +28,7 @@ class _Etapa5Alarme extends State<Etapa5Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/1_5Alarme.jpg');
   final pergunta = "Onde vou ao cronômetro?";
   final opcao1 = Icon(Icons.alarm, size: 30);
   final opcao2 = Icon(Icons.language, size: 30);

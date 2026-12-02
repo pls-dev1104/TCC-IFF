@@ -26,11 +26,11 @@ class _Etapa5Youtube extends State<Etapa5Youtube> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/1Y_5Y.jpg');
   final pergunta = "Onde eu aperto para ver os canais que eu sigo?";
   final opcao1 = Icon(Icons.home_filled, size: 32);
   final opcao2 = Icon(Icons.history, size: 32);
-  final opcao3 = Icon(Icons.subscriptions_outlined, size: 32);
+  final opcao3 = Text("Inscrições", style: TextStyle(fontSize: 16),);
   final opcao4 = Icon(Icons.search, size: 32);
 
   void somAcerto() async {

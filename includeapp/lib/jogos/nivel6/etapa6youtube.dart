@@ -27,7 +27,7 @@ class _Etapa6Youtube extends State<Etapa6Youtube> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/2Y_3Y_4Y_6Y.jpg');
   final pergunta = "Onde eu aperto para ver o vídeo em tela cheia?";
   final opcao1 = Icon(Icons.volume_up, size: 32);
   final opcao2 = Icon(Icons.fullscreen, size: 32);

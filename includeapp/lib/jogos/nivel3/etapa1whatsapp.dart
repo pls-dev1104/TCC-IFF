@@ -26,7 +26,7 @@ class _Etapa1Whatsapp extends State<Etapa1Whatsapp> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/1Whatsapp.png');
   final pergunta = "Como eu seleciono a pessoa para conversar com o 'Amigo do Colégio'?";
   final opcao1 = Icon(Icons.account_circle, size: 32);
   final opcao2 = Icon(Icons.messenger, size: 32);

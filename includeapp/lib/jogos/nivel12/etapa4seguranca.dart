@@ -27,7 +27,7 @@ class _Etapa4Seguranca extends State<Etapa4Seguranca> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/5S.png');
   final pergunta = "Onde eu aperto para entrar usando a minha digital?";
   final opcao1 = Icon(Icons.wifi, size: 32);
   final opcao2 = Icon(Icons.visibility_off, size: 32);

@@ -29,7 +29,7 @@ class _Etapa6Alarme extends State<Etapa6Alarme> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/6Alarme.jpg');
   final pergunta = "Para desativar o alarme de 5:20, onde devo apertar?";
   final opcao1 = Text("5:20", style: TextStyle(fontSize: 24),);
   final opcao2 = Icon(Icons.more_vert, size: 35);

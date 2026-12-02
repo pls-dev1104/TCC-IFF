@@ -27,7 +27,7 @@ class _Etapa5Whatsapp extends State<Etapa5Whatsapp> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/2_3_4_5Whatsapp.png');
   final pergunta = "Onde eu mando um áudio?";
   final opcao1 = Icon(Icons.videocam_outlined, size: 32);
   final opcao2 = Icon(Icons.mic, size: 32);

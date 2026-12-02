@@ -26,7 +26,7 @@ class _Etapa1Inss extends State<Etapa1Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/1INSS.jpg');
   final pergunta = "Onde eu aperto para entrar no Meu INSS com a minha conta gov.br?";
   final opcao1 = Text("Entrar com gov.br", style: TextStyle(fontSize: 15),);
   final opcao2 = Text("Novo Pedido", style: TextStyle(fontSize: 16),);

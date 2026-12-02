@@ -27,7 +27,7 @@ class _Etapa6Gov extends State<Etapa6Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/6Gov.png');
   final pergunta = "Onde eu aperto para fechar o aplicativo do gov.br com segurança?";
   final opcao1 = Text("Fechar\nAplicatico", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Rever telas", style: TextStyle(fontSize: 20),);

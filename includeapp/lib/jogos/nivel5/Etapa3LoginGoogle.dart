@@ -21,17 +21,17 @@ class _Etapa3LoginGoogle extends State<Etapa3LoginGoogle> {
   bool botao3 = false;
   bool botao4 = false;
 
-  bool escolhaCerta1 = false;
+  bool escolhaCerta1 = true;
   bool escolhaCerta2 = false;
   bool escolhaCerta3 = false;
-  bool escolhaCerta4 = true;
+  bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/.jpg');
-  final pergunta = "Depois de digitar o e-mail, qual botão eu aperto para seguir para a senha?";
-  final opcao1 = Text("Criar conta", style: TextStyle(fontSize: 18),);
-  final opcao2 = Text("Esqueci o e-mail", style: TextStyle(fontSize: 16),);
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/4LG_5LG.jpg');
+  final pergunta = "Onde eu digito a senha da minha conta?";
+  final opcao1 = Text("Senha", style: TextStyle(fontSize: 20),);
+  final opcao2 = Text("E-mail", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao4 = Text("Avançar", style: TextStyle(fontSize: 20),);
+  final opcao4 = Text("Criar conta", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +83,7 @@ class _Etapa3LoginGoogle extends State<Etapa3LoginGoogle> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 3", etapaAtual: 3, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 3", etapaAtual: 3, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

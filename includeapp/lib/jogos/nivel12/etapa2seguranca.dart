@@ -26,7 +26,7 @@ class _Etapa2Seguranca extends State<Etapa2Seguranca> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/2S.jpg');
   final pergunta = "Qual destas senhas é a mais segura?";
   final opcao1 = Text("123456", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("12/05/1950", style: TextStyle(fontSize: 13.5),);

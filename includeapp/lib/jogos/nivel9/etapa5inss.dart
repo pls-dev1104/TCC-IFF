@@ -26,7 +26,7 @@ class _Etapa5Inss extends State<Etapa5Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/2_5_7INSS.png');
   final pergunta = "Onde eu aperto para ver mais serviços do Meu INSS?";
   final opcao1 = Text("Novo Pedido", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Mais Serviços", style: TextStyle(fontSize: 16),);

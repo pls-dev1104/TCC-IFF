@@ -26,7 +26,7 @@ class _Etapa6Google extends State<Etapa6Google> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/6_7G.jpg');
   final pergunta = "Onde eu aperto para fazer minha pesquisa?";
   final opcao1 = Icon(Icons.add, size: 32);
   final opcao2 = Icon(Icons.search, size: 32);

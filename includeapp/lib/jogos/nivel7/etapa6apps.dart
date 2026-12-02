@@ -27,7 +27,7 @@ class _Etapa6Apps extends State<Etapa6Apps> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/6PS.png');
   final pergunta = "Onde eu aperto para colocar a versão mais nova do aplicativo?";
   final opcao1 = Text("Desinstalar", style: TextStyle(fontSize: 14.5),);
   final opcao2 = Text("Abrir", style: TextStyle(fontSize: 20),);

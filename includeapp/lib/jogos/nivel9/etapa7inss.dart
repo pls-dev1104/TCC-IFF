@@ -26,12 +26,12 @@ class _Etapa7Inss extends State<Etapa7Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/2_5_7INSS.png');
   final pergunta = "Onde eu aperto para ver o meu perfil?";
   final opcao1 = Text("Pesquisar", style: TextStyle(fontSize: 16.5),);
   final opcao2 = Text("Notificação", style: TextStyle(fontSize: 14),);
   final opcao3 = Text("Menu", style: TextStyle(fontSize: 20),);
-  final opcao4 = Icon(Icons.account_circle_rounded);
+  final opcao4 = Icon(Icons.account_circle_rounded, size: 30,);
 
   void somAcerto() async {
     await tocar.stop();

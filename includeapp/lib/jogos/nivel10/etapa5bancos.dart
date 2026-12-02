@@ -26,7 +26,7 @@ class _Etapa5Bancos extends State<Etapa5Bancos> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/1B_2B_3B_5B.jpg');
   final pergunta = "Qual opção eu escolho para bloquear o meu cartão se eu o perder?";
   final opcao1 = Text("Pix", style: TextStyle(fontSize: 22),);
   final opcao2 = Text("Cartões", style: TextStyle(fontSize: 20),);

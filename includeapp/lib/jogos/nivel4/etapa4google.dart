@@ -26,7 +26,7 @@ class _Etapa4Google extends State<Etapa4Google> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/4G.jpg');
   final pergunta = "Onde devo apertar para criar um endereço de e-mail?";
   final opcao1 = Text("Na 1º bolinha", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("No 2º bolinha", style: TextStyle(fontSize: 16),);

@@ -26,7 +26,7 @@ class _Etapa3Inss extends State<Etapa3Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
  
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/3INSS.jpg');
   final pergunta = "Para chegar ao extrato de pagamento do meu benefício, onde eu aperto agora?";
   final opcao1 = Text("Comprovante", style: TextStyle(fontSize: 12),);
   final opcao2 = Text("Extratos", style: TextStyle(fontSize: 18),);

@@ -26,7 +26,7 @@ class _Etapa2Bancos extends State<Etapa2Bancos> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/1B_2B_3B_5B.jpg');
   final pergunta = "Qual opção eu escolho para fazer uma transferência por Pix?";
   final opcao1 = Text("Extrato", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Cartões", style: TextStyle(fontSize: 20),);

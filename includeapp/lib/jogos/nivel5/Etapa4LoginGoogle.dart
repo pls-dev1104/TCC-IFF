@@ -1,8 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:includeapp/jogos/nivel5/Etapa5LoginGoogle.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
-import 'package:includeapp/jogos/nivel5/Etapa5LoginGoogle.dart';
 
 class Etapa4LoginGoogle extends StatefulWidget {
 
@@ -21,17 +21,17 @@ class _Etapa4LoginGoogle extends State<Etapa4LoginGoogle> {
   bool botao3 = false;
   bool botao4 = false;
 
-  bool escolhaCerta1 = true;
-  bool escolhaCerta2 = false;
+  bool escolhaCerta1 = false;
+  bool escolhaCerta2 = true;
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/.jpg');
-  final pergunta = "Onde eu digito a senha da minha conta?";
-  final opcao1 = Text("Senha", style: TextStyle(fontSize: 20),);
-  final opcao2 = Text("E-mail", style: TextStyle(fontSize: 20),);
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/4LG_5LG.jpg');
+  final pergunta = "Qual opção eu escolho para ver a senha que estou digitando?";
+  final opcao1 = Text("Avançar", style: TextStyle(fontSize: 20),);
+  final opcao2 = Text("Mostrar senha", style: TextStyle(fontSize: 18),);
   final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao4 = Text("Criar conta", style: TextStyle(fontSize: 18),);
+  final opcao4 = Text("Esqueci a senha", style: TextStyle(fontSize: 16),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +83,7 @@ class _Etapa4LoginGoogle extends State<Etapa4LoginGoogle> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

@@ -26,7 +26,7 @@ class _Etapa4Gov extends State<Etapa4Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/4Gov.png');
   final pergunta = "Qual opção eu escolho se esqueci a minha senha?";
   final opcao1 = Text("Continuar", style: TextStyle(fontSize: 15),);
   final opcao2 = Text("Entrar", style: TextStyle(fontSize: 20),);

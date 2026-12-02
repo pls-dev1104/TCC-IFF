@@ -26,7 +26,7 @@ class _Etapa5Seguranca extends State<Etapa5Seguranca> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/6S.png');
   final pergunta = "Em um Wi-Fi público, qual atitude é mais segura?";
   final opcao1 = Text("Entrar no banco", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Evitar o banco", style: TextStyle(fontSize: 18),);

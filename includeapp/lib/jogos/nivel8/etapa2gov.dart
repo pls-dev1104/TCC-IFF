@@ -26,9 +26,9 @@ class _Etapa2Gov extends State<Etapa2Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/2Gov.jpg');
   final pergunta = "Onde eu digito o meu CPF para entrar?";
-  final opcao1 = Text("Número do CPF", style: TextStyle(fontSize: 16),);
+  final opcao1 = Text("Digite seu \nCPF", style: TextStyle(fontSize: 16),);
   final opcao2 = Text("Senha", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
   final opcao4 = Text("Voltar", style: TextStyle(fontSize: 20),);

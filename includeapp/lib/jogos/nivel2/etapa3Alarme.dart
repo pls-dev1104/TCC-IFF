@@ -28,7 +28,7 @@ class _Etapa3Alarme extends State<Etapa3Alarme> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/2_3_4Alarme.jpg');
   final pergunta = "Onde eu coloco o\nnome do alarme?";
   final opcao1 = Text("Tocar uma vez", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Nome do Alarme", style: TextStyle(fontSize: 18));

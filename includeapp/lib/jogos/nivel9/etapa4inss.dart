@@ -26,7 +26,7 @@ class _Etapa4Inss extends State<Etapa4Inss> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
  
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/4INSS.jpg');
   final pergunta = "Onde eu aperto para ver o extrato de pagamento do meu benefício?";
   final opcao1 = Text("Extrato de Contribuição (CNIS)", style: TextStyle(fontSize: 12.5),);
   final opcao2 = Text("Extrato de Imposto de Renda", style: TextStyle(fontSize: 12.5),);

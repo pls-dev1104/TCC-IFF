@@ -28,7 +28,7 @@ class _Etapa2Alarme extends State<Etapa2Alarme> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('alarme/2_3_4Alarme.jpg');
   final pergunta = "Onde configuro a hora?";
   final opcao1 = Text("Tocar uma vez", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Novo Alarme", style: TextStyle(fontSize: 18));

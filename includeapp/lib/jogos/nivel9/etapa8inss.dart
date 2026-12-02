@@ -27,7 +27,7 @@ class _Etapa8Inss extends State<Etapa8Inss> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
  
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('inss/8INSS.png');
   final pergunta = "Onde eu aperto para sair do Meu INSS com segurança?";
   final opcao1 = Text("Ajuda", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Notificação", style: TextStyle(fontSize: 14),);

@@ -26,7 +26,7 @@ class _Etapa2Youtube extends State<Etapa2Youtube> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('youtube/2Y_3Y_4Y_6Y.jpg');
   final pergunta = "Qual botão eu aperto para parar o vídeo por um momento?";
   final opcao1 = Icon(Icons.skip_next, size: 32);
   final opcao2 = Icon(Icons.pause, size: 32);

@@ -26,10 +26,10 @@ class _Etapa1Gov extends State<Etapa1Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/1Gov.jpg');
   final pergunta = "Onde eu clico para entrar na minha conta gov.br?";
   final opcao1 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao2 = Text("Entrar com gov.br", style: TextStyle(fontSize: 15),);
+  final opcao2 = Text("Entrar", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Voltar", style: TextStyle(fontSize: 20),);
   final opcao4 = Text("Sair", style: TextStyle(fontSize: 20),);
 

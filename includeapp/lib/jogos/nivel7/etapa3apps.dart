@@ -26,7 +26,7 @@ class _Etapa3Apps extends State<Etapa3Apps> {
   bool escolhaCerta3 = true;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/3PS.jpg');
   final pergunta = "Qual botão eu aperto para baixar o aplicativo no celular?";
   final opcao1 = Text("Desinstalar", style: TextStyle(fontSize: 14.5),);
   final opcao2 = Text("Abrir", style: TextStyle(fontSize: 18),);

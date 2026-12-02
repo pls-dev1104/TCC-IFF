@@ -26,7 +26,7 @@ class _Etapa3Whatsapp extends State<Etapa3Whatsapp> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('whatsapp/3Whatsapp.png');
   final pergunta = "Onde eu envio minha resposta?";
   final opcao1 = Icon(Icons.send, size: 32);
   final opcao2 = Icon(Icons.keyboard_return, size: 32);

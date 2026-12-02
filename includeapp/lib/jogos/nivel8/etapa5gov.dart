@@ -26,7 +26,7 @@ class _Etapa5Gov extends State<Etapa5Gov> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('gov/5Gov.png');
   final pergunta = "Onde eu aperto para ver os meus documentos digitais?";
   final opcao1 = Text("Serviços", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Carteira\nDocumentos", style: TextStyle(fontSize: 13),);

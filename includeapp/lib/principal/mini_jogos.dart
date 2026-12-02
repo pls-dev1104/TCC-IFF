@@ -56,7 +56,7 @@ class _MiniJogosState extends State<MiniJogos> {
     },
     {
       'titulo': 'Nível 7',
-      'subtitulo': 'Instalação e desinstalação de apps',
+      'subtitulo': 'Instalar e desinstalar apps',
       'tela': const Etapa1Apps(),
     },
     {

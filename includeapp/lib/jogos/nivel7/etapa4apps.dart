@@ -26,7 +26,7 @@ class _Etapa4Apps extends State<Etapa4Apps> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('apps/4PS_5PS.jpg');
   final pergunta = "Depois de instalado, qual botão eu aperto para usar o aplicativo?";
   final opcao1 = Text("Instalar", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Desinstalar", style: TextStyle(fontSize: 14.5),);

@@ -26,7 +26,7 @@ class _Etapa4Bancos extends State<Etapa4Bancos> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/.jpg');
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/4B.jpg');
   final pergunta = "Onde eu vejo as compras e os pagamentos que já fiz?";
   final opcao1 = Text("Pix", style: TextStyle(fontSize: 22),);
   final opcao2 = Text("Cartões", style: TextStyle(fontSize: 20),);

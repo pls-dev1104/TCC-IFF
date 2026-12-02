@@ -1,8 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:includeapp/jogos/nivel5/Etapa3LoginGoogle.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
-import 'package:includeapp/jogos/nivel5/Etapa3LoginGoogle.dart';
 
 class Etapa2LoginGoogle extends StatefulWidget {
 
@@ -23,14 +23,14 @@ class _Etapa2LoginGoogle extends State<Etapa2LoginGoogle> {
 
   bool escolhaCerta1 = false;
   bool escolhaCerta2 = false;
-  bool escolhaCerta3 = true;
-  bool escolhaCerta4 = false;
+  bool escolhaCerta3 = false;
+  bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/.jpg');
-  final pergunta = "Onde eu aperto para criar minha conta?";
-  final opcao1 = Text("E-mail", style: TextStyle(fontSize: 20),);
-  final opcao2 = Text("Telefone", style: TextStyle(fontSize: 18),);
-  final opcao3 = Text("Criar conta", style: TextStyle(fontSize: 18),);
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/1LG_3LG.jpg');
+  final pergunta = "Depois de digitar o e-mail, qual botão eu aperto para seguir para a senha?";
+  final opcao1 = Text("Criar conta", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Esqueci o e-mail", style: TextStyle(fontSize: 16),);
+  final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
   final opcao4 = Text("Avançar", style: TextStyle(fontSize: 20),);
 
   void somAcerto() async {
@@ -83,7 +83,7 @@ class _Etapa2LoginGoogle extends State<Etapa2LoginGoogle> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 5),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
