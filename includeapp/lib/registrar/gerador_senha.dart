@@ -1,12 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:math';
-
+import 'package:includeapp/ funcoes_widgets/funcoes.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/principal/inicial.dart';
 import 'package:includeapp/registrar/authentication.dart';
-import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 
 class GeradorSenha extends StatefulWidget {
   final String nome;
@@ -91,7 +90,7 @@ class _GeradorSenhaState extends State<GeradorSenha> {
               AuthenticationHelper().traduzirRetorno(result),
               style: const TextStyle(fontSize: 16),
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: corErro,
           ),
         );
       }
@@ -99,12 +98,12 @@ class _GeradorSenhaState extends State<GeradorSenha> {
       if (!mounted) return;
       setState(() => carregando = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
             "Erro inesperado ao criar conta. Tente novamente.",
             style: TextStyle(fontSize: 16),
           ),
-          backgroundColor: Colors.red,
+          backgroundColor: corErro,
         ),
       );
       debugPrint("Erro fatal ao tentar registrar: $e");
@@ -114,7 +113,9 @@ class _GeradorSenhaState extends State<GeradorSenha> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(centerTitle: true, title: Text('Gerador de Usuário'),),
+      appBar: AppBar(centerTitle: true, title: Text('Gerador de Usuário', style: TextStyle(color: Colors.white),), iconTheme: IconThemeData(
+        color: Colors.white
+      ),),
       body: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Center(
@@ -150,7 +151,7 @@ class _GeradorSenhaState extends State<GeradorSenha> {
                         ),
                         const SizedBox(height: 20),
                         ListTile(
-                          leading: const Icon(Icons.email, color: Colors.blue),
+                          leading: Icon(Icons.email, color: corDestaque),
                           title: Text(
                             "Email Gerado",
                             style: TextStyle(
@@ -170,7 +171,7 @@ class _GeradorSenhaState extends State<GeradorSenha> {
                         ),
                         const Divider(),
                         ListTile(
-                          leading: const Icon(Icons.lock, color: Colors.blue),
+                          leading: Icon(Icons.lock, color: corDestaque),
                           title: Text(
                             "Senha Sugerida (6 dígitos)",
                             style: TextStyle(
@@ -197,10 +198,10 @@ class _GeradorSenhaState extends State<GeradorSenha> {
                 const SizedBox(height: 30),
 
                 carregando
-                    ? const Padding(
+                    ? Padding(
                         padding: EdgeInsets.symmetric(vertical: 16.0),
                         child: CircularProgressIndicator(
-                          color: Colors.blueAccent,
+                          color: corBotaoPrimario,
                           strokeWidth: 3,
                         ),
                       )
@@ -208,8 +209,8 @@ class _GeradorSenhaState extends State<GeradorSenha> {
                         icon: const Icon(Icons.check_circle_outline),
                         label: const Text("Criar Conta e Iniciar"),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blueAccent,
-                          foregroundColor: Colors.white,
+                          backgroundColor: corBotaoPrimario,
+                          foregroundColor: corTextoBotaoPrimario,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 24,
                             vertical: 16,

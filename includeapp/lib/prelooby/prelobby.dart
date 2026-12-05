@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:includeapp/prelooby/inputLogin.dart';
 import 'package:just_bubble/just_bubble.dart';
+import 'package:includeapp/ funcoes_widgets/funcoes.dart';
 
 class Prelobby extends StatefulWidget {
   const Prelobby({super.key});
@@ -49,15 +50,15 @@ class _PrelobbyState extends State<Prelobby> {
                         right: balaoDireito,
                         child: Bubble(
                           padding: const EdgeInsets.all(12),
-                          color: Colors.white,
+                          color: corFundoPergunta,
                           border: BubbleBorder(
                             tail: Tail.triangle(tailJoin: TailJoin.sharp),
-                            color: Colors.blue,
+                            color: corDestaque,
                             borderRadius: BorderRadius.circular(10),
                             width: 2,
                           ),
                           child: Text(
-                            "Olá, seja muito bem-vindo ao IncludeAPP",
+                            "Olá, seja muito bem-vindo ao IncludeApp",
                             style: TextStyle(fontSize: fontSizeBalao),
                           ),
                         ),
@@ -72,8 +73,8 @@ class _PrelobbyState extends State<Prelobby> {
                     height: telaHeight * 0.065,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueAccent,
-                        foregroundColor: Colors.white,
+                        backgroundColor: corBotaoPrimario,
+                        foregroundColor: corTextoBotaoPrimario,
                       ),
                       onPressed: () {
                         Navigator.pushReplacement(

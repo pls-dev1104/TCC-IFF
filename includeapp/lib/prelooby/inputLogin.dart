@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:includeapp/registrar/gerador_senha.dart';
 import 'package:includeapp/registrar/login.dart';
 import 'package:just_bubble/just_bubble.dart';
+import 'package:includeapp/ funcoes_widgets/funcoes.dart';
 
 class Inputlogin extends StatefulWidget {
   const Inputlogin({super.key});
@@ -81,10 +82,10 @@ class _InputloginState extends State<Inputlogin> {
                         right: balaoDireito,
                         child: Bubble(
                           padding: const EdgeInsets.all(12),
-                          color: Colors.white,
+                          color: corFundoPergunta,
                           border: BubbleBorder(
                             tail: Tail.triangle(tailJoin: TailJoin.sharp),
-                            color: Colors.blue,
+                            color: corDestaque,
                             borderRadius: BorderRadius.circular(10),
                             width: 2,
                           ),
@@ -116,8 +117,8 @@ class _InputloginState extends State<Inputlogin> {
                       margin: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(25),
-                        border: Border.all(color: Colors.red),
-                        color: const Color.fromARGB(255, 255, 54, 54),
+                        border: Border.all(color: corErro),
+                        color: corErro,
                       ),
                       child: const Text(
                         "Nome inválido",
@@ -136,8 +137,8 @@ class _InputloginState extends State<Inputlogin> {
                     height: telaHeight * 0.065,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueAccent,
-                        foregroundColor: Colors.white,
+                        backgroundColor: corBotaoPrimario,
+                        foregroundColor: corTextoBotaoPrimario,
                       ),
                       onPressed: () {
                         Navigator.push(
@@ -159,8 +160,8 @@ class _InputloginState extends State<Inputlogin> {
                     height: telaHeight * 0.065,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
-                        foregroundColor: Colors.white,
+                        backgroundColor: corBotaoSecundario,
+                        foregroundColor: corTextoBotaoSecundario,
                       ),
                       onPressed: salvar,
                       child: Text(

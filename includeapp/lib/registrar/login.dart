@@ -61,6 +61,7 @@ class _LoginFormState extends State<LoginForm> {
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
+                borderSide: BorderSide(color: textGeral)
               ),
             ),
             validator: (value) {
@@ -83,8 +84,9 @@ class _LoginFormState extends State<LoginForm> {
                   color: textGeral
                 ),
               ),
-              border: const OutlineInputBorder(
+              border: OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(16)),
+                borderSide: BorderSide(color: textGeral)
               ),
               suffixIcon: GestureDetector(
                 onTap: () {
@@ -130,6 +132,7 @@ class _LoginFormState extends State<LoginForm> {
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
+                          backgroundColor: corErro,
                           content: Text(
                             AuthenticationHelper().traduzirRetorno(result),
                             style: const TextStyle(fontSize: 16),
@@ -146,7 +149,7 @@ class _LoginFormState extends State<LoginForm> {
                   borderRadius: BorderRadius.all(Radius.circular(16)),
                 ),
               ),
-              child: const Text('Login', style: TextStyle(fontSize: 24, color: Colors.white)),
+              child: Text('Login', style: TextStyle(fontSize: 24, color: corTextoBotaoPrimario)),
             ),
           ),
         ],

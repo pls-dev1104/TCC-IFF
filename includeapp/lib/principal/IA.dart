@@ -20,6 +20,7 @@ class _IAState extends State<IA> {
   String get nomeUsuario => widget.nomeUsuario;
 
   final TextEditingController _controlador = TextEditingController();
+  String _respostaInicial = '';
   String _resposta = '';
   bool _carregando = false;
 
@@ -29,6 +30,7 @@ class _IAState extends State<IA> {
   void initState() {
     super.initState();
     _resposta = 'Olá, $nomeUsuario! Como posso ajudar você a usar o aplicativo hoje?';
+    _respostaInicial = 'Olá, $nomeUsuario! Como posso ajudar você a usar o aplicativo hoje?';
   }
 
   @override
@@ -83,6 +85,7 @@ REGRAS OBRIGATÓRIAS:
     Não invente telas, botões, vídeos ou funções. Se não souber ou se algo ainda não existir, diga isso com sinceridade.
     Não peça nem incentive a pessoa a informar senhas, códigos recebidos por mensagem, dados bancários ou outras informações pessoais na conversa.
     Ao orientar sobre segurança, nunca peça que a pessoa compartilhe sua senha ou código com alguém.
+    "NUNCA use asteriscos (*) ou formatação em negrito no texto das suas respostas. Escreva apenas texto simples, sem nenhum símbolo de marcação."
 
 SOBRE O INCLUDEAPP:
 O IncludeApp ensina pessoas idosas a usar o celular por meio de jogos de perguntas e respostas com imagens de telas de celular. O aplicativo possui 12 níveis, cada um com um assunto do dia a dia. Os níveis têm quantidades diferentes de fases.
@@ -341,10 +344,17 @@ Fale com calma e sem julgamento. Dê apenas a próxima orientação necessária,
                       
                       SizedBox(height: 40),
 
-                      Text(
+                      if (_resposta == _respostaInicial) 
+                        Text(
                         _resposta,
                         style: TextStyle(fontSize: 22, height: 1.4, color: textGeral),
-                      ),
+                        textAlign: TextAlign.center,
+                        )
+                      else
+                        Text(
+                        _resposta,
+                        style: TextStyle(fontSize: 22, height: 1.4, color: textGeral),
+                        )
                     ],
                   )
                 ),

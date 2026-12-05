@@ -8,6 +8,12 @@ enum TemaModo { claro, escuro, altoContraste }
 
 TemaModo temaAtual = TemaModo.claro;
 
+Color corDestaque = const Color(0xFF2563EB);
+Color corBotaoPrimario = Colors.blueAccent;
+Color corTextoBotaoPrimario = Colors.white;
+Color corBotaoSecundario = Colors.green;
+Color corTextoBotaoSecundario = Colors.white;
+Color corErro = const Color(0xFFFF3636);
 Color background = const Color(0xFFFFFFFF);
 Color backgroundJogos1 = const Color(0xFFF5F7FA);
 Color backgroundJogos2 = const Color(0xFFE4E9F2);
@@ -22,13 +28,18 @@ Color textGeral = Colors.black;
 Color textBotaoFimDoQuiz = Colors.white;
 Color textoButtomNavigatorBar = Colors.black;
 Color textoTelaInicial = Colors.black;
-
 // Avisa o App quando as cores mudam
 final ValueNotifier<int> temaNotifier = ValueNotifier(0);
 
 void aplicarTema(TemaModo modo) {
   switch (modo) {
     case TemaModo.claro:
+      corDestaque = Color(0xFF2563EB);
+      corBotaoPrimario = Colors.blueAccent;
+      corTextoBotaoPrimario = Colors.white;
+      corBotaoSecundario = Colors.green;
+      corTextoBotaoSecundario = Colors.white;
+      corErro = Color(0xFFFF3636);
       background = Color(0xFFFFFFFF);
       backgroundJogos1 = Color(0xFFF5F7FA);
       backgroundJogos2 = Color(0xFFE4E9F2);
@@ -45,6 +56,12 @@ void aplicarTema(TemaModo modo) {
       break;
 
     case TemaModo.escuro:
+      corDestaque = Color(0xFF60A5FA);
+      corBotaoPrimario = Colors.blueAccent;
+      corTextoBotaoPrimario = Colors.white;
+      corBotaoSecundario = Color(0xFF16A34A);
+      corTextoBotaoSecundario = Colors.white;
+      corErro = Color(0xFFDC2626);
       background =  Color(0xFF0F172A);
       backgroundJogos1 = Color(0xFF1E293B);
       backgroundJogos2 = Color(0xFF334155);
@@ -62,6 +79,12 @@ void aplicarTema(TemaModo modo) {
 
     case TemaModo.altoContraste:
       // Padrão WCAG AAA: preto puro + amarelo
+      corDestaque = Color(0xFFFFFF00);
+      corBotaoPrimario = Color(0xFFFFFF00);
+      corTextoBotaoPrimario = Colors.black;
+      corBotaoSecundario = Color(0xFFFFFFFF);
+      corTextoBotaoSecundario = Colors.black;
+      corErro = Color(0xFFB00020);
       background = Color(0xFF000000);
       backgroundJogos1 = Color(0xFF1A1A1A);
       backgroundJogos2 = Color(0xFF1A1A1A);
