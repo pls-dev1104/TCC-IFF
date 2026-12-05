@@ -1,6 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa2uber.dart';
 
@@ -14,24 +13,23 @@ class Etapa1Uber extends StatefulWidget {
 
 class _Etapa1Uber extends State<Etapa1Uber> {
   final AudioPlayer tocar = AudioPlayer();
-  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
   bool botao3 = false;
   bool botao4 = false;
 
-  bool escolhaCerta1 = true;
-  bool escolhaCerta2 = false;
+  bool escolhaCerta1 = false;
+  bool escolhaCerta2 = true;
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
-  final pergunta = "Onde eu digito para onde eu quero ir?";
-  final opcao1 = Text("Para onde?", style: TextStyle(fontSize: 18),);
-  final opcao2 = Icon(Icons.account_circle, size: 32);
-  final opcao3 = Icon(Icons.history, size: 32);
-  final opcao4 = Icon(Icons.payments_outlined, size: 32);
+  final imagem = "assets/imagem/jogosImagem/level11/1_99.jpg";
+  final pergunta = "Onde eu aperto para dizer para onde quero ir?";
+  final opcao1 = Text("Resgatar já", style: TextStyle(fontSize: 14),);
+  final opcao2 = Text("Para onde vamos?", style: TextStyle(fontSize: 16),);
+  final opcao3 = Text("Food", style: TextStyle(fontSize: 18),);
+  final opcao4 = Text("Pay", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +81,7 @@ class _Etapa1Uber extends State<Etapa1Uber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 1", etapaAtual: 1, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 1", etapaAtual: 1, totalEtapas: 7),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

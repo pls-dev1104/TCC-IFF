@@ -1,6 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa3uber.dart';
 
@@ -14,7 +13,6 @@ class Etapa2Uber extends StatefulWidget {
 
 class _Etapa2Uber extends State<Etapa2Uber> {
   final AudioPlayer tocar = AudioPlayer();
-  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -22,16 +20,16 @@ class _Etapa2Uber extends State<Etapa2Uber> {
   bool botao4 = false;
 
   bool escolhaCerta1 = false;
-  bool escolhaCerta2 = true;
+  bool escolhaCerta2 = false;
   bool escolhaCerta3 = false;
-  bool escolhaCerta4 = false;
+  bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
-  final pergunta = "Onde eu aperto para confirmar o local onde o motorista vai me buscar?";
-  final opcao1 = Text("Cancelar", style: TextStyle(fontSize: 18),);
-  final opcao2 = Text("Confirmar embarque", style: TextStyle(fontSize: 16),);
-  final opcao3 = Text("Ajuda", style: TextStyle(fontSize: 20),);
-  final opcao4 = Text("Voltar", style: TextStyle(fontSize: 20),);
+  final imagem = "assets/imagem/jogosImagem/level11/2_99.jpg";
+  final pergunta = "Escrevi o nome do lugar. Onde eu aperto para escolher o endereço?";
+  final opcao1 = Icon(Icons.arrow_back, size: 32);
+  final opcao2 = Text("Mudar o passageiro", style: TextStyle(fontSize: 15),);
+  final opcao3 = Icon(Icons.add, size: 32);
+  final opcao4 = Text("Maracanã", style: TextStyle(fontSize: 16),);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +81,7 @@ class _Etapa2Uber extends State<Etapa2Uber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 2", etapaAtual: 2, totalEtapas: 7),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

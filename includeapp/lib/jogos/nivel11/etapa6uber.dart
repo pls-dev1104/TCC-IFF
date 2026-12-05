@@ -1,10 +1,7 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
-import 'package:includeapp/jogos/nivel12/etapa1seguranca.dart';
-
+import 'package:includeapp/jogos/nivel11/etapa7uber.dart';
 
 class Etapa6Uber extends StatefulWidget {
 
@@ -16,7 +13,6 @@ class Etapa6Uber extends StatefulWidget {
 
 class _Etapa6Uber extends State<Etapa6Uber> {
   final AudioPlayer tocar = AudioPlayer();
-  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,18 +21,17 @@ class _Etapa6Uber extends State<Etapa6Uber> {
 
   bool escolhaCerta1 = false;
   bool escolhaCerta2 = false;
-  bool escolhaCerta3 = true;
-  bool escolhaCerta4 = false;
+  bool escolhaCerta3 = false;
+  bool escolhaCerta4 = true;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
-  final pergunta = "Onde eu aperto para dar nota ao motorista no final da corrida?";
-  final opcao1 = Icon(Icons.share, size: 32);
-  final opcao2 = Icon(Icons.close, size: 32);
-  final opcao3 = Icon(Icons.star_border, size: 32);
-  final opcao4 = Icon(Icons.history, size: 32);
+  final imagem = "";
+  final pergunta = "Antes de entrar no carro, qual é a placa que eu preciso conferir?";
+  final opcao1 = Text("9202", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Fernando", style: TextStyle(fontSize: 17),);
+  final opcao3 = Text("5000+ corridas", style: TextStyle(fontSize: 18),);
+  final opcao4 = Text("ABC-123", style: TextStyle(fontSize: 18),);
 
   void somAcerto() async {
-    nivelTerminou(11);
     await tocar.stop();
     await tocar.play(AssetSource("som/acerto.mp3"), mode: PlayerMode.lowLatency);
   }
@@ -86,7 +81,7 @@ class _Etapa6Uber extends State<Etapa6Uber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 6", etapaAtual: 6, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 6", etapaAtual: 6, totalEtapas: 7),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
@@ -105,7 +100,7 @@ class _Etapa6Uber extends State<Etapa6Uber> {
                 cacheImagemTela = 900;
               }
 
-              return padronizacaoJogo(context, imagem, pergunta, (context) => fimdoquiz(context, 11, (context) => Etapa1Seguranca()), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
+              return padronizacaoJogo(context, imagem, pergunta, (context) => Etapa7Uber(), imagemTela, cacheImagemTela, telaPC, botao1, botao2, botao3, botao4, escolhaCerta1, escolhaCerta2, escolhaCerta3, escolhaCerta4, somAcerto, somErro, erro1, erro2, erro3, erro4, opcao1, opcao2, opcao3, opcao4);
             },
           ),
         )

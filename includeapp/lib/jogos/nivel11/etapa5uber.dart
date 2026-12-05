@@ -1,6 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa6uber.dart';
 
@@ -14,7 +13,6 @@ class Etapa5Uber extends StatefulWidget {
 
 class _Etapa5Uber extends State<Etapa5Uber> {
   final AudioPlayer tocar = AudioPlayer();
-  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -26,12 +24,12 @@ class _Etapa5Uber extends State<Etapa5Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
-  final pergunta = "Onde eu aperto para cancelar a corrida se eu desistir?";
-  final opcao1 = Text("Cancelar corrida", style: TextStyle(fontSize: 17),);
-  final opcao2 = Text("Confirmar corrida", style: TextStyle(fontSize: 16),);
-  final opcao3 = Text("Chamar motorista", style: TextStyle(fontSize: 17),);
-  final opcao4 = Text("Enviar", style: TextStyle(fontSize: 18),);
+  final imagem = "";
+  final pergunta = "Onde eu aperto para confirmar o local onde o motorista vai me buscar?";
+  final opcao1 = Text("Solicitar", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Alterar", style: TextStyle(fontSize: 18),);
+  final opcao3 = Icon(Icons.layers_outlined, size: 32);
+  final opcao4 = Icon(Icons.arrow_back, size: 32);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +81,7 @@ class _Etapa5Uber extends State<Etapa5Uber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 5", etapaAtual: 5, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 5", etapaAtual: 5, totalEtapas: 7),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(

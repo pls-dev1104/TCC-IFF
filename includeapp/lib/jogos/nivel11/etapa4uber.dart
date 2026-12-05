@@ -1,6 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa5uber.dart';
 
@@ -14,7 +13,6 @@ class Etapa4Uber extends StatefulWidget {
 
 class _Etapa4Uber extends State<Etapa4Uber> {
   final AudioPlayer tocar = AudioPlayer();
-  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -23,15 +21,15 @@ class _Etapa4Uber extends State<Etapa4Uber> {
 
   bool escolhaCerta1 = false;
   bool escolhaCerta2 = false;
-  bool escolhaCerta3 = false;
-  bool escolhaCerta4 = true;
+  bool escolhaCerta3 = true;
+  bool escolhaCerta4 = false;
 
-  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/.jpg');
-  final pergunta = "Onde eu vejo o nome e a placa do carro que vai me buscar?";
-  final opcao1 = Text("Pagamento", style: TextStyle(fontSize: 14),);
-  final opcao2 = Text("Histórico", style: TextStyle(fontSize: 16),);
-  final opcao3 = Text("Promoção", style: TextStyle(fontSize: 16),);
-  final opcao4 = Text("Dados do motorista", style: TextStyle(fontSize: 16),);
+  final imagem = "";
+  final pergunta = "Já escolhi o carro Pop. Qual botão eu aperto para pedir a corrida?";
+  final opcao1 = Text("Dinheiro", style: TextStyle(fontSize: 18),);
+  final opcao2 = Text("Moto", style: TextStyle(fontSize: 18),);
+  final opcao3 = Text("Solicitar Pop", style: TextStyle(fontSize: 18),);
+  final opcao4 = Icon(Icons.arrow_back, size: 32);
 
   void somAcerto() async {
     await tocar.stop();
@@ -83,7 +81,7 @@ class _Etapa4Uber extends State<Etapa4Uber> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 6),
+      appBar: appBarWidgetMiniJogo(context, "Fase 4", etapaAtual: 4, totalEtapas: 7),
       body: Center(
         child: SingleChildScrollView(
           child: LayoutBuilder(
