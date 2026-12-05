@@ -30,7 +30,7 @@ class _Etapa5Chamada extends State<Etapa5Chamada> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaContatosChamadas.jpg');
-  final pergunta = "Onde devo apertar para criar \num novo contato?";
+  final pergunta = "Onde devo apertar para criar um novo contato?";
   final opcao1 = Icon(Icons.person, size: 30);
   final opcao2 = Icon(Icons.person_add_alt_1_outlined, size: 30);
   final opcao3 = Icon(Icons.share_rounded, size: 30,);

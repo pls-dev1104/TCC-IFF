@@ -317,7 +317,7 @@ Widget padronizacaoJogo(
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: corFundoPergunta,
                   borderRadius: BorderRadius.circular(18),
                   boxShadow: [
                     BoxShadow(
@@ -333,7 +333,7 @@ Widget padronizacaoJogo(
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E3A59),
+                    color: corTextoPergunta,
                   ),
                 ),
               ),
@@ -472,7 +472,7 @@ Widget fimdoquiz(
                 Text(
                   "O nível $nivel foi concluído",
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, color: Color(0xFF2E3A59)),
+                  style: TextStyle(fontSize: 18, color: textGeral),
                 ),
                 SizedBox(height: 32),
 
@@ -492,6 +492,7 @@ Widget fimdoquiz(
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
+                        color: Colors.white
                       ),
                     ),
                   ),
@@ -510,7 +511,7 @@ Widget fimdoquiz(
                   icon: Icon(Icons.home),
                   label: Text(
                     "Voltar ao início",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                 ),
               ],
@@ -547,7 +548,7 @@ Widget fimConcluido(BuildContext context) {
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E3A59),
+                    color: textGeral,
                   ),
                 ),
                 SizedBox(height: 8),
@@ -557,7 +558,7 @@ Widget fimConcluido(BuildContext context) {
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF2E3A59),
+                    color: textGeral,
                   ),
                 ),
                 SizedBox(height: 8),
@@ -579,7 +580,7 @@ Widget fimConcluido(BuildContext context) {
                   icon: Icon(Icons.home),
                   label: Text(
                     "Voltar ao início",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textBotaoFimDoQuiz),
                   ),
                 ),
               ],

@@ -13,10 +13,13 @@ Color backgroundJogos1 = const Color(0xFFF5F7FA);
 Color backgroundJogos2 = const Color(0xFFE4E9F2);
 Color corBotaoJogos = Colors.blueAccent;
 Color corTextoBotao = Colors.white;
+Color corFundoPergunta = Colors.white;
+Color corTextoPergunta = const Color(0xFF2E3A59);
 Color appbar = const Color(0xFF2563EB);
 Color buttomNavigatorBar = const Color(0xFFFFFFFF);
 Color linhaBorder = Colors.black;
 Color textGeral = Colors.black;
+Color textBotaoFimDoQuiz = Colors.white;
 Color textoButtomNavigatorBar = Colors.black;
 Color textoTelaInicial = Colors.black;
 
@@ -26,42 +29,51 @@ final ValueNotifier<int> temaNotifier = ValueNotifier(0);
 void aplicarTema(TemaModo modo) {
   switch (modo) {
     case TemaModo.claro:
-      background = const Color(0xFFFFFFFF);
+      background = Color(0xFFFFFFFF);
       backgroundJogos1 = Color(0xFFF5F7FA);
       backgroundJogos2 = Color(0xFFE4E9F2);
       corBotaoJogos = Colors.blueAccent;
       corTextoBotao = Colors.white;
-      appbar = const Color(0xFF2563EB);
-      buttomNavigatorBar = const Color(0xFFFFFFFF);
+      corFundoPergunta = Colors.white;
+      corTextoPergunta = Color(0xFF2E3A59);
+      appbar = Color(0xFF2563EB);
+      buttomNavigatorBar = Color(0xFFFFFFFF);
       linhaBorder = Colors.black;
+      textGeral = Colors.black;
       textoButtomNavigatorBar = Colors.black;
       textoTelaInicial = Colors.black;
       break;
 
     case TemaModo.escuro:
-      background = const Color(0xFF0F172A);
+      background =  Color(0xFF0F172A);
       backgroundJogos1 = Color(0xFF1E293B);
       backgroundJogos2 = Color(0xFF334155);
       corBotaoJogos = Colors.blueAccent;
       corTextoBotao = Colors.white;
-      appbar = const Color(0xFF1E293B);
-      buttomNavigatorBar = const Color(0xFF1E293B);
-      linhaBorder = const Color(0xFFFFFFFF);
-      textoButtomNavigatorBar = const Color(0xFFFFFFFF);
+      corFundoPergunta = Color(0xFF0F172A);
+      corTextoPergunta = Colors.white;
+      appbar = Color(0xFF1E293B);
+      buttomNavigatorBar = Color(0xFF1E293B);
+      linhaBorder = Color(0xFFFFFFFF);
+      textGeral = Colors.white;
+      textoButtomNavigatorBar = Color(0xFFFFFFFF);
       textoTelaInicial = Colors.white;
       break;
 
     case TemaModo.altoContraste:
       // Padrão WCAG AAA: preto puro + amarelo
-      background = const Color(0xFF000000);
+      background = Color(0xFF000000);
       backgroundJogos1 = Color(0xFF1A1A1A);
       backgroundJogos2 = Color(0xFF1A1A1A);
       corBotaoJogos = Color(0xFF1A1A1A);
       corTextoBotao = Colors.white;
+      corFundoPergunta = Color(0xFF000000);
+      corTextoPergunta = Color(0xFFFFFF00);
       appbar = Color(0xFF1A1A1A);
-      buttomNavigatorBar = const Color(0xFF1A1A1A);
-      linhaBorder = const Color(0xFFFFFF00);
-      textoButtomNavigatorBar = const Color(0xFFFFFF00);
+      buttomNavigatorBar = Color(0xFF1A1A1A);
+      linhaBorder = Color(0xFFFFFF00);
+      textGeral = Color(0xFFFFFF00);
+      textoButtomNavigatorBar = Color(0xFFFFFF00);
       textoTelaInicial = Colors.white;
       break;
   }

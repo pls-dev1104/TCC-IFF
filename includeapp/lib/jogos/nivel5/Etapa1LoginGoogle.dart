@@ -27,7 +27,7 @@ class _Etapa1LoginGoogle extends State<Etapa1LoginGoogle> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('login_google/1LG_3LG.jpg');
-  final pergunta = "Onde devo colocar o e-mail da minha conta para realizar o login";
+  final pergunta = "Onde eu digito o e-mail da minha conta para entrar?";
   final opcao1 = Text("Criar conta", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Google", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("E-mail", style: TextStyle(fontSize: 20),);

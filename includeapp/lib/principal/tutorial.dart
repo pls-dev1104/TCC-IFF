@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
@@ -44,23 +45,25 @@ class _TutorialState extends State<Tutorial> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appBarWidget(context, "Tutorial", ""),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            for (int i = 0; i < videos.length; i++)
-              Padding(
-                padding: EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Text(videos[i][1], style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800), ),
-                    SizedBox(height: 8),
-                    YoutubePlayer(controller: guardadorDosVideos[i]),
-                  ],
+      body: ClipRect(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              for (int i = 0; i < videos.length; i++)
+                Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Text(videos[i][1], style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: textGeral), ),
+                      SizedBox(height: 8),
+                      YoutubePlayer(controller: guardadorDosVideos[i]),
+                    ],
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
-      ),
+      )
     );
   }
 }

@@ -31,7 +31,7 @@ class _Etapa4Chamada extends State<Etapa4Chamada> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/TelaDrowerChamada.jpg');
-  final pergunta = "Qual desses 4 devo apertar para entrar na aba de contatos?";
+  final pergunta = "Qual desses quatro ícones eu aperto para abrir a lista de contatos?";
   final opcao1 = Icon(Icons.replay, size: 30);
   final opcao2 = Icon(Icons.settings_outlined, size: 30);
   final opcao3 = Icon(Icons.group, size: 30);

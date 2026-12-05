@@ -31,7 +31,7 @@ class _Etapa6Chamada extends State<Etapa6Chamada> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaAdicionarNovoContato.jpg');
-  final pergunta = "Insira as informações e onde você salvará o contato?";
+  final pergunta = "Depois de inserir as informações, onde eu aperto para salvar o contato?";
   final opcao1 = Text("Salvar", style: TextStyle(fontSize: 22),);
   final opcao2 = Icon(Icons.star_border, size: 30);
   final opcao3 = Text("+", style: TextStyle(fontSize: 30),);

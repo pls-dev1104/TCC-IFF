@@ -28,7 +28,7 @@ class _Etapa3Seguranca extends State<Etapa3Seguranca> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/4S.png');
-  final pergunta = "Alguém ligou dizendo ser do banco e pediu o código que chegou por SMS. O que eu faço?";
+  final pergunta = "Alguém ligou dizendo que é do banco e pediu o código que recebi por SMS. O que eu devo fazer?";
   final opcao1 = Text("Passar o código", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Desligar a ligação", style: TextStyle(fontSize: 18),);
   final opcao3 = Text("Ficar na linha", style: TextStyle(fontSize: 18),);

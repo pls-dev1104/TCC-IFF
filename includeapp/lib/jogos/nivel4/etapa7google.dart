@@ -28,7 +28,7 @@ class _Etapa7Google extends State<Etapa7Google> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/6_7G.jpg');
-  final pergunta = "Onde eu aperto para fazer minha pesquisa usando sua voz?";
+  final pergunta = "Onde eu aperto para fazer uma pesquisa usando a minha voz";
   final opcao1 = Icon(Icons.add, size: 32);
   final opcao2 = Icon(Icons.search, size: 32);
   final opcao3 = Icon(Icons.mic, size: 32);

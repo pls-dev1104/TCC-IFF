@@ -300,7 +300,7 @@ class _PerfilState extends State<Perfil> {
                                     ),
                                     ListTile(
                                       title: Text(
-                                        "Tema Escuro/Claro",
+                                        "Tema Claro/Escuro/Alto Contraste",
                                         style: TextStyle(
                                           fontSize: fontSizeTelaInferior,
                                         ),

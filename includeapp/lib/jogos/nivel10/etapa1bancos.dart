@@ -27,7 +27,7 @@ class _Etapa1Bancos extends State<Etapa1Bancos> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('bancos/1B_2B_3B_5B.jpg');
-  final pergunta = "Onde eu aperto para mostrar o saldo da minha conta?";
+  final pergunta = "Onde eu aperto para ver o saldo da minha conta?";
   final opcao1 = Icon(Icons.send, size: 32);
   final opcao2 = Icon(Icons.visibility, size: 32);
   final opcao3 = Icon(Icons.credit_card, size: 32);

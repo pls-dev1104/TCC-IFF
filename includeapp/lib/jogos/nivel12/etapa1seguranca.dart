@@ -27,7 +27,7 @@ class _Etapa1Seguranca extends State<Etapa1Seguranca> {
   bool escolhaCerta4 = false;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('seguranca/1S.png');
-  final pergunta = "Recebi um link pedindo a senha do meu banco. O que eu faço?";
+  final pergunta = "Recebi um link pedindo a senha do meu banco. O que eu devo fazer?";
   final opcao1 = Text("Clicar no link", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Passar a senha", style: TextStyle(fontSize: 17),);
   final opcao3 = Text("Ignorar e apagar", style: TextStyle(fontSize: 17),);

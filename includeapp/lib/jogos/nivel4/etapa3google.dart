@@ -27,7 +27,7 @@ class _Etapa3Google extends State<Etapa3Google> {
   bool escolhaCerta4 = true;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('google/3G.jpg');
-  final pergunta = "Onde eu aperto inserir as informações novamente?";
+  final pergunta = "Onde eu aperto para inserir as informações novamente?";
   final opcao1 = Text("Avançar", style: TextStyle(fontSize: 20),);
   final opcao2 = Text("Google", style: TextStyle(fontSize: 20),);
   final opcao3 = Text("Básicas", style: TextStyle(fontSize: 18),);

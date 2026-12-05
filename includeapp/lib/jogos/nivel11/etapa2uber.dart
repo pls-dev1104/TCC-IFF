@@ -25,7 +25,7 @@ class _Etapa2Uber extends State<Etapa2Uber> {
   bool escolhaCerta4 = true;
 
   final imagem = "assets/imagem/jogosImagem/level11/2_99.jpg";
-  final pergunta = "Escrevi o nome do lugar. Onde eu aperto para escolher o endereço?";
+  final pergunta = "Depois de escrever o nome do lugar, onde eu aperto para escolher o endereço?";
   final opcao1 = Icon(Icons.arrow_back, size: 32);
   final opcao2 = Text("Mudar o passageiro", style: TextStyle(fontSize: 15),);
   final opcao3 = Icon(Icons.add, size: 32);

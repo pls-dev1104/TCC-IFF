@@ -31,7 +31,7 @@ class _Etapa3Chamada extends State<Etapa3Chamada> {
   bool escolhaCerta4 = true;
 
   late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('chamada/telaInicialChamada.jpg');
-  final pergunta = "Qual ícone me permite acessar a \nparte dos contato?";
+  final pergunta = "Qual ícone eu aperto para acessar a parte dos contatos?";
   final opcao1 = Icon(Icons.group_add_outlined, size: 30);
   final opcao2 = Icon(Icons.home_filled, size: 30);
   final opcao3 = Icon(Icons.person_add_alt, size: 30);

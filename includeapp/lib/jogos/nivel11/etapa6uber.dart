@@ -25,7 +25,7 @@ class _Etapa6Uber extends State<Etapa6Uber> {
   bool escolhaCerta4 = true;
 
   final imagem = "";
-  final pergunta = "Antes de entrar no carro, qual é a placa que eu preciso conferir?";
+  final pergunta = "Antes de entrar no carro, qual placa eu preciso conferir?";
   final opcao1 = Text("9202", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Fernando", style: TextStyle(fontSize: 17),);
   final opcao3 = Text("5000+ corridas", style: TextStyle(fontSize: 18),);
