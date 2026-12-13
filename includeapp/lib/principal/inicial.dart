@@ -82,7 +82,7 @@ class _InicialState extends State<Inicial> {
     },
     {
       'titulo': 'Nível 11', 
-      'subtitulo': 'Uber', 
+      'subtitulo': 'Corrida por aplicativo', 
       'tela': const Etapa1Uber()
     },
     {

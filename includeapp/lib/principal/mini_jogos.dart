@@ -76,7 +76,7 @@ class _MiniJogosState extends State<MiniJogos> {
     },
     {
       'titulo': 'Nível 11', 
-      'subtitulo': 'Uber', 
+      'subtitulo': 'Corrida por aplicativo', 
       'tela': const Etapa1Uber()
       },
     {

@@ -14,7 +14,19 @@ class _TutorialState extends State<Tutorial> {
   final List<List<String>> videos = [
     ["nO_XLgc0yTM", "Como jogar - Parte 1"],
     ["3UQoDHkNCVc", "Como jogar - Parte 2"],
-    ["5ppDhQ2MHFk", "Como jogar - Parte 3"]
+    ["5ppDhQ2MHFk", "Como jogar - Parte 3"],
+    ["MrXSojo8AdA", "Nível 1 - Chamadas e Contatos"],
+    ["Ijm7llQC61o", "Nível 2 - Alarme"],
+    ["jnPw8FsmWLY", "Nível 3 - Whatsapp"],
+    ["NH5RW3jRnxM", "Nível 4 - Criar conta Google e pesquisa"],
+    ["eMgcuAuAOtM", "Nível 5 - Login do Google"],
+    ["_GVZJkWzQfA", "Nível 6 - Youtube"],
+    ["omJJHB3CCO8", "Nível 7 - Instalação e desinstalação de apps"],
+    ["A-n64bSuS7c", "Nível 8 - Conta Gov.br"],
+    ["5ppDhQ2MHFk", "Nível 9 - INSS"],
+    ["nO_XLgc0yTM", "Nível 10 - Bancos"],
+    ["3UQoDHkNCVc", "Nível 11 - Corrida por aplicativo"],
+    ["5ppDhQ2MHFk", "Nível 12 - Segurança digital"],
   ];
   late final List<YoutubePlayerController> guardadorDosVideos;
 
