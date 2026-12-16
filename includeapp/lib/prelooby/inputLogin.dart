@@ -179,3 +179,7 @@ class _InputloginState extends State<Inputlogin> {
     );
   }
 }
+
+extension on TextEditingController {
+  void dispose() {}
+}

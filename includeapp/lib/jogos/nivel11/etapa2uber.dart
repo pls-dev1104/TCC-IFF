@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa3uber.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Etapa2Uber extends StatefulWidget {
 
@@ -13,6 +14,7 @@ class Etapa2Uber extends StatefulWidget {
 
 class _Etapa2Uber extends State<Etapa2Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa2Uber extends State<Etapa2Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "assets/imagem/jogosImagem/level11/2_99.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/2uber.jpg');
   final pergunta = "Depois de escrever o nome do lugar, onde eu aperto para escolher o endereço?";
   final opcao1 = Icon(Icons.arrow_back, size: 32);
   final opcao2 = Text("Mudar o passageiro", style: TextStyle(fontSize: 15),);

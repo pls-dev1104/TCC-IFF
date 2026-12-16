@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/funcoes.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel12/etapa1seguranca.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Etapa7Uber extends StatefulWidget {
 
@@ -14,6 +15,7 @@ class Etapa7Uber extends StatefulWidget {
 
 class _Etapa7Uber extends State<Etapa7Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -25,7 +27,7 @@ class _Etapa7Uber extends State<Etapa7Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/7uber.jpg');
   final pergunta = "Mudei de ideia. Onde eu aperto para cancelar a corrida?";
   final opcao1 = Text("Ajuda", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Cancelar corrida", style: TextStyle(fontSize: 18),);

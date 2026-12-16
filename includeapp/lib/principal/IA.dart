@@ -394,3 +394,7 @@ Fale com calma e sem julgamento. Dê apenas a próxima orientação necessária,
     );
   }
 }
+
+extension on TextEditingController {
+  void dispose() {}
+}

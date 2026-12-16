@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa2uber.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Etapa1Uber extends StatefulWidget {
 
@@ -13,6 +14,7 @@ class Etapa1Uber extends StatefulWidget {
 
 class _Etapa1Uber extends State<Etapa1Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa1Uber extends State<Etapa1Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = false;
 
-  final imagem = "assets/imagem/jogosImagem/level11/1_99.jpg";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/1uber.jpg');
   final pergunta = "Onde eu aperto para dizer para onde quero ir?";
   final opcao1 = Text("Resgatar já", style: TextStyle(fontSize: 14),);
   final opcao2 = Text("Para onde vamos?", style: TextStyle(fontSize: 16),);

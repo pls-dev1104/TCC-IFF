@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:includeapp/%20funcoes_widgets/widgets.dart';
 import 'package:includeapp/jogos/nivel11/etapa7uber.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Etapa6Uber extends StatefulWidget {
 
@@ -13,6 +14,7 @@ class Etapa6Uber extends StatefulWidget {
 
 class _Etapa6Uber extends State<Etapa6Uber> {
   final AudioPlayer tocar = AudioPlayer();
+  final supabase = Supabase.instance.client;
 
   bool botao1 = false;
   bool botao2 = false;
@@ -24,7 +26,7 @@ class _Etapa6Uber extends State<Etapa6Uber> {
   bool escolhaCerta3 = false;
   bool escolhaCerta4 = true;
 
-  final imagem = "";
+  late final String imagem = supabase.storage.from('imagens_jogos').getPublicUrl('uber/6uber.jpg');
   final pergunta = "Antes de entrar no carro, qual placa eu preciso conferir?";
   final opcao1 = Text("9202", style: TextStyle(fontSize: 18),);
   final opcao2 = Text("Fernando", style: TextStyle(fontSize: 17),);
