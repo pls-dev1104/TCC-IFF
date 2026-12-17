@@ -149,7 +149,7 @@ class _MiniJogosState extends State<MiniJogos> {
                           crossAxisCount: 2,
                           mainAxisSpacing: 20,
                           crossAxisSpacing: 20,
-                          childAspectRatio: 1.0,
+                          childAspectRatio: 0.98,
                         ),                   
                     itemCount: listaNiveis.length,
                     itemBuilder: (context, index) {
